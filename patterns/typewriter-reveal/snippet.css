@@ -10,12 +10,13 @@
    and removes .on so the line replays down and up.
    ============================================================ */
 
-.a-tw {
-  display: inline;
-}
 .a-tw-inner {
   display: inline;
   white-space: pre-wrap;
+}
+.a-tw-word {
+  display: inline-block;
+  white-space: nowrap;
 }
 .a-tw-ch {
   display: inline-block;

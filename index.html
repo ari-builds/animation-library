@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation Library &mdash; 27 tested scroll &amp; interaction patterns</title>
+<meta name="description" content="A tested library of 27 scroll animations, hover states and interface patterns rebuilt as clean, original snippets with measured timings.">
+<link rel="stylesheet" href="shared/base.css">
+<style>
+  .g-hero { padding: 72px 0 40px; }
+  .g-hero h1 { font-size: clamp(34px, 6vw, 58px); line-height: 1.04; letter-spacing: -0.035em; margin: 12px 0 16px; max-width: 18ch; }
+  .g-hero .lede { color: var(--ink-2); font-size: clamp(15px, 2vw, 18px); max-width: 62ch; margin: 0 0 26px; }
+  .g-stats { display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 18px 0 0; border-top: 1px solid var(--line); }
+  .g-stats div { display: grid; gap: 2px; }
+  .g-stats b { font-size: 24px; letter-spacing: -0.03em; line-height: 1; }
+  .g-stats span { font-size: 12px; color: var(--ink-2); letter-spacing: .04em; text-transform: uppercase; }
+  .g-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .g-links a { font-size: 13.5px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(15,76,58,.3); padding-bottom: 2px; }
+  .g-links a:hover { border-color: var(--accent); }
+
+  .g-filters {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(244, 245, 242, .92);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  .g-filters .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .g-filter {
+    appearance: none; border: 1px solid var(--line); background: #fff; color: var(--ink);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px; min-height: 40px;
+    border-radius: 999px; cursor: pointer;
+    transition: background-color .18s ease, color .18s ease, transform .3s var(--spring);
+  }
+  .g-filter:hover { border-color: var(--ink); }
+  .g-filter:active { transform: scale(.97); }
+  .g-filter.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .g-count { margin-left: auto; font-size: 12.5px; color: var(--ink-2); }
+
+  .g-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px; padding: 28px 0 30px;
+  }
+  @media (max-width: 980px) { .g-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .g-grid { grid-template-columns: 1fr; gap: 16px; } }
+
+  .gcard {
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .35s var(--spring), box-shadow .35s var(--spring), border-color .25s ease;
+  }
+  .gcard:hover { transform: translateY(-3px); border-color: #c9d1ca; box-shadow: 0 20px 38px -30px rgba(20, 26, 23, .42); }
+  .gframe {
+    display: block; position: relative; height: 236px; overflow: hidden;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .gframe iframe {
+    position: absolute; top: 0; left: 0; width: 200%; height: 472px;
+    transform: scale(.5); transform-origin: 0 0; border: 0; pointer-events: none;
+    background: #f4f5f2;
+  }
+  .gframe::after {
+    content: "Live preview"; position: absolute; right: 10px; bottom: 10px;
+    font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    background: rgba(20, 26, 23, .72); color: #fff; padding: 4px 8px; border-radius: 999px;
+    pointer-events: none;
+  }
+  .gmeta { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+  .gtop { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .gnum { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+  .gtag { font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
+  .gcard h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.02em; line-height: 1.2; }
+  .gcard h2 a { color: var(--ink); text-decoration: none; }
+  .gcard h2 a:hover { color: var(--accent); }
+  .gcard p { margin: 0; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+  .gtiming { margin-top: 12px !important; font-size: 12px !important; color: var(--accent) !important; font-weight: 600; letter-spacing: .01em; }
+  .glinks { display: flex; gap: 16px; margin-top: auto; padding-top: 16px; }
+  .glinks a { font-size: 13px; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+  .glinks a:hover { color: var(--accent); border-color: var(--accent); }
+
+  .g-foot { border-top: 1px solid var(--line); padding: 30px 0 64px; color: var(--ink-2); font-size: 13.5px; }
+  .g-foot p { max-width: 76ch; margin: 0 0 10px; }
+  .g-foot a { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .gcard, .g-filter { transition: none; }
+    .gcard:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="g-hero">
+    <span class="chip">ani-builds &middot; animation library</span>
+    <h1>27 animation &amp; interaction patterns, measured and rebuilt.</h1>
+    <p class="lede">Scroll animations, hover and press states, navigation, loaders, sliders and UI controls rebuilt as clean original snippets. Timing and easing are measured from live reference sites (winflowai, northlight, meridian, site-office, quadra, Stripe, Linear, Vercel) &mdash; no third-party code, assets or copy pasted.</p>
+    <div class="g-stats">
+      <div><b>27</b><span>patterns</span></div>
+      <div><b>2</b><span>browsers tested</span></div>
+      <div><b>20</b><span>patterns with JS</span></div>
+      <div><b>0</b><span>dependencies</span></div>
+    </div>
+    <div class="g-links">
+      <a href="CHECKLIST.md">Tested checklist</a>
+      <a href="FEATURES.md">Site features teardown</a>
+      <a href="https://github.com/ari-builds/animation-library">GitHub repo</a>
+    </div>
+  </header>
+</div>
+
+<div class="g-filters">
+  <div class="wrap" role="group" aria-label="Filter patterns by category">
+    <button class="g-filter on" type="button" data-filter="all">All</button>
+    <button class="g-filter" type="button" data-filter="reveal">Reveal</button>
+    <button class="g-filter" type="button" data-filter="scroll">Scroll</button>
+    <button class="g-filter" type="button" data-filter="hover">Hover &amp; Press</button>
+    <button class="g-filter" type="button" data-filter="ui">UI</button>
+    <span class="g-count" data-count>27 patterns</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="g-grid" id="grid">
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/scroll-reveal/demo.html" aria-label="Open Scroll Reveal demo" tabindex="-1">
+          <iframe src="patterns/scroll-reveal/demo.html" loading="lazy" title="Scroll Reveal live demo" tabindex="-1" data-scroll="280"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">01</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/scroll-reveal/demo.html">Scroll Reveal</a></h2>
+          <p>Fade-and-rise reveal for headings, text and cards; replays going down and back up.</p>
+          <p class="gtiming">opacity .6s &middot; transform .9s &middot; stagger 55ms</p>
+          <div class="glinks">
+            <a href="patterns/scroll-reveal/demo.html">Open demo &rarr;</a>
+            <a href="patterns/scroll-reveal/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/split-word-reveal/demo.html" aria-label="Open Split-Word Headline Reveal demo" tabindex="-1">
+          <iframe src="patterns/split-word-reveal/demo.html" loading="lazy" title="Split-Word Headline Reveal live demo" tabindex="-1" data-scroll="240"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">02</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/split-word-reveal/demo.html">Split-Word Headline Reveal</a></h2>
+          <p>Headline words slide up from behind a mask, staggered across the line.</p>
+          <p class="gtiming">mask rise .9s &middot; translateY 108% &middot; 55ms step</p>
+          <div class="glinks">
+            <a href="patterns/split-word-reveal/demo.html">Open demo &rarr;</a>
+            <a href="patterns/split-word-reveal/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/stagger-grid/demo.html" aria-label="Open Stagger Grid demo" tabindex="-1">
+          <iframe src="patterns/stagger-grid/demo.html" loading="lazy" title="Stagger Grid live demo" tabindex="-1" data-scroll="280"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">03</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/stagger-grid/demo.html">Stagger Grid</a></h2>
+          <p>Grid cards cascade left-to-right, top-to-bottom as they enter view.</p>
+          <p class="gtiming">55ms step + 250ms base &middot; IO .14 / -6%</p>
+          <div class="glinks">
+            <a href="patterns/stagger-grid/demo.html">Open demo &rarr;</a>
+            <a href="patterns/stagger-grid/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/clip-image-reveal/demo.html" aria-label="Open Clip-Path Image Reveal demo" tabindex="-1">
+          <iframe src="patterns/clip-image-reveal/demo.html" loading="lazy" title="Clip-Path Image Reveal live demo" tabindex="-1" data-scroll="280"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">04</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/clip-image-reveal/demo.html">Clip-Path Image Reveal</a></h2>
+          <p>A photograph wipes open with a rounded inset clip-path after load and on reveal.</p>
+          <p class="gtiming">clip-path 1.3s &middot; ease var(--ease)</p>
+          <div class="glinks">
+            <a href="patterns/clip-image-reveal/demo.html">Open demo &rarr;</a>
+            <a href="patterns/clip-image-reveal/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/hero-entrance/demo.html" aria-label="Open Hero Entrance demo" tabindex="-1">
+          <iframe src="patterns/hero-entrance/demo.html" loading="lazy" title="Hero Entrance live demo" tabindex="-1" data-scroll="0"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">05</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/hero-entrance/demo.html">Hero Entrance</a></h2>
+          <p>Load-time entrance for the first screen: a settled rise, not a bounce.</p>
+          <p class="gtiming">settle 1.5s --ease-soft &middot; delays .05s / .35s</p>
+          <div class="glinks">
+            <a href="patterns/hero-entrance/demo.html">Open demo &rarr;</a>
+            <a href="patterns/hero-entrance/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/scroll-progress/demo.html" aria-label="Open Scroll Progress Bar demo" tabindex="-1">
+          <iframe src="patterns/scroll-progress/demo.html" loading="lazy" title="Scroll Progress Bar live demo" tabindex="-1" data-scroll="520"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">06</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/scroll-progress/demo.html">Scroll Progress Bar</a></h2>
+          <p>A 2px top bar scaled with page scroll position; rAF throttled, transform only.</p>
+          <p class="gtiming">scaleX(0..1) &middot; p = y / (docH - vh)</p>
+          <div class="glinks">
+            <a href="patterns/scroll-progress/demo.html">Open demo &rarr;</a>
+            <a href="patterns/scroll-progress/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/count-up/demo.html" aria-label="Open Count-Up Stat demo" tabindex="-1">
+          <iframe src="patterns/count-up/demo.html" loading="lazy" title="Count-Up Stat live demo" tabindex="-1" data-scroll="340"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">07</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/count-up/demo.html">Count-Up Stat</a></h2>
+          <p>Trust numbers tick from zero to their real target with an ease-out curve.</p>
+          <p class="gtiming">1700ms rAF &middot; ease-out cubic &middot; threshold .4</p>
+          <div class="glinks">
+            <a href="patterns/count-up/demo.html">Open demo &rarr;</a>
+            <a href="patterns/count-up/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/sticky-stack-cards/demo.html" aria-label="Open Sticky Stack Cards demo" tabindex="-1">
+          <iframe src="patterns/sticky-stack-cards/demo.html" loading="lazy" title="Sticky Stack Cards live demo" tabindex="-1" data-scroll="380"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">08</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/sticky-stack-cards/demo.html">Sticky Stack Cards</a></h2>
+          <p>Cards pin near the top and each next card slides over the last; pure CSS sticky.</p>
+          <p class="gtiming">top 110px &middot; 96svh per item &middot; radius 26px</p>
+          <div class="glinks">
+            <a href="patterns/sticky-stack-cards/demo.html">Open demo &rarr;</a>
+            <a href="patterns/sticky-stack-cards/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/parallax-drift/demo.html" aria-label="Open Parallax Drift demo" tabindex="-1">
+          <iframe src="patterns/parallax-drift/demo.html" loading="lazy" title="Parallax Drift live demo" tabindex="-1" data-scroll="380"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">09</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/parallax-drift/demo.html">Parallax Drift</a></h2>
+          <p>Background layers drift at a measured rate while the section scrolls through.</p>
+          <p class="gtiming">clamped progress p = y / (h * .85) &middot; scale 1.06</p>
+          <div class="glinks">
+            <a href="patterns/parallax-drift/demo.html">Open demo &rarr;</a>
+            <a href="patterns/parallax-drift/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/hover-lift-cards/demo.html" aria-label="Open Hover Lift Cards demo" tabindex="-1">
+          <iframe src="patterns/hover-lift-cards/demo.html" loading="lazy" title="Hover Lift Cards live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">10</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/hover-lift-cards/demo.html">Hover Lift Cards</a></h2>
+          <p>Cards lift on hover with a shadow and settle on press; transform plus paint.</p>
+          <p class="gtiming">lift .45s var(--ease) &middot; press .15s</p>
+          <div class="glinks">
+            <a href="patterns/hover-lift-cards/demo.html">Open demo &rarr;</a>
+            <a href="patterns/hover-lift-cards/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/reveal-cards/demo.html" aria-label="Open Hover-Reveal Cards demo" tabindex="-1">
+          <iframe src="patterns/reveal-cards/demo.html" loading="lazy" title="Hover-Reveal Cards live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">11</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/reveal-cards/demo.html">Hover-Reveal Cards</a></h2>
+          <p>Supporting copy and link fade and rise on hover or keyboard focus; touch safe.</p>
+          <p class="gtiming">copy .3s &middot; link .35s &middot; fine pointers only</p>
+          <div class="glinks">
+            <a href="patterns/reveal-cards/demo.html">Open demo &rarr;</a>
+            <a href="patterns/reveal-cards/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/button-shine/demo.html" aria-label="Open Button Shine demo" tabindex="-1">
+          <iframe src="patterns/button-shine/demo.html" loading="lazy" title="Button Shine live demo" tabindex="-1" data-scroll="260"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">12</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/button-shine/demo.html">Button Shine</a></h2>
+          <p>A skewed light sweep crosses the primary CTA once on load and again on hover.</p>
+          <p class="gtiming">load sweep 1.1s at 1.6s &middot; hover .7s</p>
+          <div class="glinks">
+            <a href="patterns/button-shine/demo.html">Open demo &rarr;</a>
+            <a href="patterns/button-shine/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/marquee/demo.html" aria-label="Open Marquee demo" tabindex="-1">
+          <iframe src="patterns/marquee/demo.html" loading="lazy" title="Marquee live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">13</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/marquee/demo.html">Marquee</a></h2>
+          <p>Seamless horizontal strip for logos or keywords; pause on hover, scrollable reduced motion.</p>
+          <p class="gtiming">42s / 34s linear &middot; translateX(-50%)</p>
+          <div class="glinks">
+            <a href="patterns/marquee/demo.html">Open demo &rarr;</a>
+            <a href="patterns/marquee/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="ui">
+        <a class="gframe" href="patterns/accordion/demo.html" aria-label="Open Accordion demo" tabindex="-1">
+          <iframe src="patterns/accordion/demo.html" loading="lazy" title="Accordion live demo" tabindex="-1" data-scroll="320"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">14</span><span class="gtag">ui</span></div>
+          <h2><a href="patterns/accordion/demo.html">Accordion</a></h2>
+          <p>FAQ disclosure panels using grid-template-rows, with a 135&deg; icon turn and full ARIA.</p>
+          <p class="gtiming">grid-template-rows .6s &middot; icon .5s</p>
+          <div class="glinks">
+            <a href="patterns/accordion/demo.html">Open demo &rarr;</a>
+            <a href="patterns/accordion/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="ui">
+        <a class="gframe" href="patterns/pill-tabs/demo.html" aria-label="Open Pill Tabs demo" tabindex="-1">
+          <iframe src="patterns/pill-tabs/demo.html" loading="lazy" title="Pill Tabs live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">15</span><span class="gtag">ui</span></div>
+          <h2><a href="patterns/pill-tabs/demo.html">Pill Tabs</a></h2>
+          <p>Segmented tabs with a white pill sliding between options and keyboard arrows.</p>
+          <p class="gtiming">pill translateX .4s &middot; label .25s</p>
+          <div class="glinks">
+            <a href="patterns/pill-tabs/demo.html">Open demo &rarr;</a>
+            <a href="patterns/pill-tabs/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="ui">
+        <a class="gframe" href="patterns/before-after/demo.html" aria-label="Open Before / After Compare demo" tabindex="-1">
+          <iframe src="patterns/before-after/demo.html" loading="lazy" title="Before / After Compare live demo" tabindex="-1" data-scroll="280"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">16</span><span class="gtag">ui</span></div>
+          <h2><a href="patterns/before-after/demo.html">Before / After Compare</a></h2>
+          <p>Drag or arrow-key wipe between two original SVG scenes; pointer-driven, no timed lag.</p>
+          <p class="gtiming">clip-path wipe &middot; handle 48px &middot; ARIA slider</p>
+          <div class="glinks">
+            <a href="patterns/before-after/demo.html">Open demo &rarr;</a>
+            <a href="patterns/before-after/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/sticky-cta-bar/demo.html" aria-label="Open Sticky CTA Bar demo" tabindex="-1">
+          <iframe src="patterns/sticky-cta-bar/demo.html" loading="lazy" title="Sticky CTA Bar live demo" tabindex="-1" data-scroll="700"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">17</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/sticky-cta-bar/demo.html">Sticky CTA Bar</a></h2>
+          <p>Bottom call-and-quote dock that appears after 70% of the viewport and yields to the form.</p>
+          <p class="gtiming">translateY .7s &middot; blur 20px &middot; 48px targets</p>
+          <div class="glinks">
+            <a href="patterns/sticky-cta-bar/demo.html">Open demo &rarr;</a>
+            <a href="patterns/sticky-cta-bar/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="ui">
+        <a class="gframe" href="patterns/nav-scroll-state/demo.html" aria-label="Open Nav Scroll State demo" tabindex="-1">
+          <iframe src="patterns/nav-scroll-state/demo.html" loading="lazy" title="Nav Scroll State live demo" tabindex="-1" data-scroll="0"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">18</span><span class="gtag">ui</span></div>
+          <h2><a href="patterns/nav-scroll-state/demo.html">Nav Scroll State</a></h2>
+          <p>Transparent header turns into a blurred 64px solid bar; mobile menu drops in with staggered links.</p>
+          <p class="gtiming">nav .24s &middot; solid at 80px &middot; links .2s&ndash;.38s</p>
+          <div class="glinks">
+            <a href="patterns/nav-scroll-state/demo.html">Open demo &rarr;</a>
+            <a href="patterns/nav-scroll-state/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="ui">
+        <a class="gframe" href="patterns/page-loader/demo.html" aria-label="Open Page Loader demo" tabindex="-1">
+          <iframe src="patterns/page-loader/demo.html" loading="lazy" title="Page Loader live demo" tabindex="-1" data-scroll="0"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">19</span><span class="gtag">ui</span></div>
+          <h2><a href="patterns/page-loader/demo.html">Page Loader</a></h2>
+          <p>A short self-clearing curtain: mark settles in, line fills, sheet lifts in 0.9s.</p>
+          <p class="gtiming">lift .9s &middot; total ~1.2s &middot; CSS-only exit</p>
+          <div class="glinks">
+            <a href="patterns/page-loader/demo.html">Open demo &rarr;</a>
+            <a href="patterns/page-loader/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/cursor-follower/demo.html" aria-label="Open Cursor Follower demo" tabindex="-1">
+          <iframe src="patterns/cursor-follower/demo.html" loading="lazy" title="Cursor Follower live demo" tabindex="-1" data-scroll="0"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">20</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/cursor-follower/demo.html">Cursor Follower</a></h2>
+          <p>Desktop-only dot plus trailing ring that expands over links and buttons.</p>
+          <p class="gtiming">lerp .16 / frame &middot; ring .3s spring</p>
+          <div class="glinks">
+            <a href="patterns/cursor-follower/demo.html">Open demo &rarr;</a>
+            <a href="patterns/cursor-follower/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="scroll">
+        <a class="gframe" href="patterns/slider-carousel/demo.html" aria-label="Open Slider Carousel demo" tabindex="-1">
+          <iframe src="patterns/slider-carousel/demo.html" loading="lazy" title="Slider Carousel live demo" tabindex="-1" data-scroll="320"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">21</span><span class="gtag">scroll</span></div>
+          <h2><a href="patterns/slider-carousel/demo.html">Slider Carousel</a></h2>
+          <p>Native scroll-snap card row with desktop arrows and a scaleX progress line.</p>
+          <p class="gtiming">scroll-snap x mandatory &middot; one-card paging</p>
+          <div class="glinks">
+            <a href="patterns/slider-carousel/demo.html">Open demo &rarr;</a>
+            <a href="patterns/slider-carousel/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/press-states/demo.html" aria-label="Open Press States demo" tabindex="-1">
+          <iframe src="patterns/press-states/demo.html" loading="lazy" title="Press States live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">22</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/press-states/demo.html">Press States</a></h2>
+          <p>Tactile hover, press and release states for buttons, icon controls and cards.</p>
+          <p class="gtiming">press scale .96 &middot; .1s in / .3s spring out</p>
+          <div class="glinks">
+            <a href="patterns/press-states/demo.html">Open demo &rarr;</a>
+            <a href="patterns/press-states/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/typewriter-reveal/demo.html" aria-label="Open Typewriter Reveal demo" tabindex="-1">
+          <iframe src="patterns/typewriter-reveal/demo.html" loading="lazy" title="Typewriter Reveal live demo" tabindex="-1" data-scroll="400"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">23</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/typewriter-reveal/demo.html">Typewriter Reveal</a></h2>
+          <p>A headline types itself left to right, then a caret settles at the end.</p>
+          <p class="gtiming">1.1s total &middot; char opacity + translateY &middot; replay</p>
+          <div class="glinks">
+            <a href="patterns/typewriter-reveal/demo.html">Open demo &rarr;</a>
+            <a href="patterns/typewriter-reveal/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/stat-bars/demo.html" aria-label="Open Stat Bars demo" tabindex="-1">
+          <iframe src="patterns/stat-bars/demo.html" loading="lazy" title="Stat Bars live demo" tabindex="-1" data-scroll="380"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">24</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/stat-bars/demo.html">Stat Bars</a></h2>
+          <p>Rating-distribution bars grow from the left with scaleX, staggered per row.</p>
+          <p class="gtiming">scaleX 1.4s &middot; stagger 90ms &middot; threshold .3</p>
+          <div class="glinks">
+            <a href="patterns/stat-bars/demo.html">Open demo &rarr;</a>
+            <a href="patterns/stat-bars/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/image-zoom-hover/demo.html" aria-label="Open Image Zoom Hover demo" tabindex="-1">
+          <iframe src="patterns/image-zoom-hover/demo.html" loading="lazy" title="Image Zoom Hover live demo" tabindex="-1" data-scroll="300"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">25</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/image-zoom-hover/demo.html">Image Zoom Hover</a></h2>
+          <p>Project card image eases from 1.04 to 1.12 over 1.4s while the caption hint rises.</p>
+          <p class="gtiming">scale 1.4s &middot; caption .4s &middot; touch safe</p>
+          <div class="glinks">
+            <a href="patterns/image-zoom-hover/demo.html">Open demo &rarr;</a>
+            <a href="patterns/image-zoom-hover/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="reveal">
+        <a class="gframe" href="patterns/timeline-line-draw/demo.html" aria-label="Open Timeline Line Draw demo" tabindex="-1">
+          <iframe src="patterns/timeline-line-draw/demo.html" loading="lazy" title="Timeline Line Draw live demo" tabindex="-1" data-scroll="400"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">26</span><span class="gtag">reveal</span></div>
+          <h2><a href="patterns/timeline-line-draw/demo.html">Timeline Line Draw</a></h2>
+          <p>Process timeline draws its connector with scaleY while nodes pop on the spring curve.</p>
+          <p class="gtiming">scaleY 1.2s &middot; nodes .5s &middot; replay</p>
+          <div class="glinks">
+            <a href="patterns/timeline-line-draw/demo.html">Open demo &rarr;</a>
+            <a href="patterns/timeline-line-draw/README.md">README</a>
+          </div>
+        </div>
+      </article>
+      <article class="gcard" data-cat="hover">
+        <a class="gframe" href="patterns/tilt-card/demo.html" aria-label="Open Tilt Card demo" tabindex="-1">
+          <iframe src="patterns/tilt-card/demo.html" loading="lazy" title="Tilt Card live demo" tabindex="-1" data-scroll="340"></iframe>
+        </a>
+        <div class="gmeta">
+          <div class="gtop"><span class="gnum">27</span><span class="gtag">hover</span></div>
+          <h2><a href="patterns/tilt-card/demo.html">Tilt Card</a></h2>
+          <p>3D pointer tilt up to 14&deg; on each axis with 24px inner depth and a tracking glare.</p>
+          <p class="gtiming">rotate &plusmn;14&deg; &middot; return .45s spring</p>
+          <div class="glinks">
+            <a href="patterns/tilt-card/demo.html">Open demo &rarr;</a>
+            <a href="patterns/tilt-card/README.md">README</a>
+          </div>
+        </div>
+      </article>
+  </div>
+</main>
+
+<footer class="g-foot">
+  <div class="wrap">
+    <p><strong>How to use a pattern:</strong> open its demo, read the README for when to use it and the measured timing table, then copy <code>snippet.css</code> and <code>snippet.js</code> into the client site. Every pattern animates transform and opacity, re-runs on re-entry, respects <code>prefers-reduced-motion</code> and keeps content visible without JavaScript.</p>
+    <p>Previews above are live, non-interactive iframes &mdash; open a demo to scroll, click and drag. Tests: desktop Chromium 1440&times;900 and iPhone WebKit 390&times;844. See <a href="CHECKLIST.md">CHECKLIST.md</a> for the per-pattern results.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  // Scroll each live preview to where its pattern is visible.
+  function position(frame) {
+    try {
+      var y = parseInt(frame.getAttribute('data-scroll') || '0', 10);
+      if (frame.contentWindow && y > 0) frame.contentWindow.scrollTo(0, y);
+    } catch (e) {}
+  }
+  document.querySelectorAll('.gframe iframe').forEach(function (frame) {
+    frame.addEventListener('load', function () {
+      position(frame);
+      window.setTimeout(function () { position(frame); }, 450);
+    });
+  });
+
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.g-filter'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.gcard'));
+  var count = document.querySelector('[data-count]');
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var filter = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) { b.classList.toggle('on', b === btn); });
+      var shown = 0;
+      cards.forEach(function (card) {
+        var match = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.style.display = match ? '' : 'none';
+        if (match) shown++;
+      });
+      if (count) count.textContent = shown + (shown === 1 ? ' pattern' : ' patterns');
+    });
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,11 +1,42 @@
 [
   {
+    "pattern": "accordion",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "before-after",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "button-shine",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
     "pattern": "clip-image-reveal",
     "browser": "chromium 1440",
     "overflow": 0,
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -15,6 +46,17 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "cursor-follower",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -24,6 +66,57 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "hover-lift-cards",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "image-zoom-hover",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "marquee",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "nav-scroll-state",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "page-loader",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -33,6 +126,37 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "pill-tabs",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "press-states",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "reveal-cards",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -42,6 +166,7 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -51,6 +176,17 @@
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "slider-carousel",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -58,8 +194,9 @@
     "browser": "chromium 1440",
     "overflow": 0,
     "stuck": [],
-    "reHidden": null,
-    "reShown": null,
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -69,6 +206,27 @@
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "stat-bars",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "sticky-cta-bar",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -78,6 +236,67 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "tilt-card",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "timeline-line-draw",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "typewriter-reveal",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "accordion",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "before-after",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "button-shine",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -87,6 +306,7 @@
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -96,6 +316,17 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "cursor-follower",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -105,6 +336,57 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "hover-lift-cards",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "image-zoom-hover",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "marquee",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "nav-scroll-state",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "page-loader",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -114,6 +396,37 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "pill-tabs",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "press-states",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "reveal-cards",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -123,6 +436,7 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -132,6 +446,17 @@
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "slider-carousel",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -139,8 +464,9 @@
     "browser": "webkit 390",
     "overflow": 0,
     "stuck": [],
-    "reHidden": null,
-    "reShown": null,
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -150,6 +476,27 @@
     "stuck": [],
     "reHidden": true,
     "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "stat-bars",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "sticky-cta-bar",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
     "errors": []
   },
   {
@@ -159,6 +506,37 @@
     "stuck": [],
     "reHidden": null,
     "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "tilt-card",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "timeline-line-draw",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
+    "errors": []
+  },
+  {
+    "pattern": "typewriter-reveal",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "reduceStuck": [],
     "errors": []
   }
 ]

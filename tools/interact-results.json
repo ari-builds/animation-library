@@ -1,0 +1,158 @@
+[
+  {
+    "pattern": "accordion",
+    "browser": "chromium 1440",
+    "test": "click opens and closes with aria state",
+    "pass": true
+  },
+  {
+    "pattern": "pill-tabs",
+    "browser": "chromium 1440",
+    "test": "click and arrow keys switch panels",
+    "pass": true
+  },
+  {
+    "pattern": "before-after",
+    "browser": "chromium 1440",
+    "test": "pointer and keyboard update slider value",
+    "pass": true
+  },
+  {
+    "pattern": "sticky-cta-bar",
+    "browser": "chromium 1440",
+    "test": "dock appears past 70% and hides at quote form",
+    "pass": true
+  },
+  {
+    "pattern": "nav-scroll-state",
+    "browser": "chromium 1440",
+    "test": "header solid on scroll and menu opens/closes",
+    "pass": true
+  },
+  {
+    "pattern": "page-loader",
+    "browser": "chromium 1440",
+    "test": "loader clears itself and replay works",
+    "pass": true
+  },
+  {
+    "pattern": "cursor-follower",
+    "browser": "chromium 1440",
+    "test": "dot, ring and active state follow the pointer",
+    "pass": true
+  },
+  {
+    "pattern": "slider-carousel",
+    "browser": "chromium 1440",
+    "test": "next/prev scroll the snap track and update progress",
+    "pass": true
+  },
+  {
+    "pattern": "press-states",
+    "browser": "chromium 1440",
+    "test": "click updates the status line",
+    "pass": true
+  },
+  {
+    "pattern": "image-zoom-hover",
+    "browser": "chromium 1440",
+    "test": "hovering a card scales its image",
+    "pass": true
+  },
+  {
+    "pattern": "tilt-card",
+    "browser": "chromium 1440",
+    "test": "pointer move tilts and leaving resets",
+    "pass": true
+  },
+  {
+    "pattern": "count-up",
+    "browser": "chromium 1440",
+    "test": "stats count to their data-count values",
+    "pass": true
+  },
+  {
+    "pattern": "typewriter-reveal",
+    "browser": "chromium 1440",
+    "test": "types characters to visible and shows caret",
+    "pass": true
+  },
+  {
+    "pattern": "stat-bars",
+    "browser": "chromium 1440",
+    "test": "bars grow to full width after entering view",
+    "pass": true
+  },
+  {
+    "pattern": "timeline-line-draw",
+    "browser": "chromium 1440",
+    "test": "timeline gets .on and line fill scales",
+    "pass": true
+  },
+  {
+    "pattern": "scroll-progress",
+    "browser": "chromium 1440",
+    "test": "progress bar tracks scroll",
+    "pass": true
+  },
+  {
+    "pattern": "parallax-drift",
+    "browser": "chromium 1440",
+    "test": "layer transform changes with scroll",
+    "pass": true
+  },
+  {
+    "pattern": "accordion",
+    "browser": "webkit 390",
+    "test": "click opens and closes with aria state",
+    "pass": true
+  },
+  {
+    "pattern": "pill-tabs",
+    "browser": "webkit 390",
+    "test": "click and arrow keys switch panels",
+    "pass": true
+  },
+  {
+    "pattern": "before-after",
+    "browser": "webkit 390",
+    "test": "pointer and keyboard update slider value",
+    "pass": true
+  },
+  {
+    "pattern": "sticky-cta-bar",
+    "browser": "webkit 390",
+    "test": "dock appears past 70% and hides at quote form",
+    "pass": true
+  },
+  {
+    "pattern": "nav-scroll-state",
+    "browser": "webkit 390",
+    "test": "header solid on scroll and menu opens/closes",
+    "pass": true
+  },
+  {
+    "pattern": "page-loader",
+    "browser": "webkit 390",
+    "test": "loader clears itself and replay works",
+    "pass": true
+  },
+  {
+    "pattern": "cursor-follower",
+    "browser": "webkit 390",
+    "test": "disabled on touch devices",
+    "pass": true
+  },
+  {
+    "pattern": "slider-carousel",
+    "browser": "webkit 390",
+    "test": "next/prev scroll the snap track and update progress",
+    "pass": true
+  },
+  {
+    "pattern": "press-states",
+    "browser": "webkit 390",
+    "test": "click updates the status line",
+    "pass": true
+  }
+]

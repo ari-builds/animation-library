@@ -19,6 +19,7 @@
   els.forEach(function (el) {
     var text = (el.getAttribute('data-text') || el.textContent || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
+    el.classList.add('a-tw');
     el.setAttribute('aria-label', text);
     el.textContent = '';
 
@@ -28,13 +29,25 @@
 
     var spread = 850; // ms from first to last character
     var last = Math.max(1, text.length - 1);
-    for (var i = 0; i < text.length; i++) {
-      var ch = document.createElement('span');
-      ch.className = 'a-tw-ch';
-      ch.textContent = text[i] === ' ' ? '\u00a0' : text[i];
-      ch.style.setProperty('--d', Math.round(200 + (i / last) * spread) + 'ms');
-      inner.appendChild(ch);
-    }
+    var words = text.split(' ');
+    var pos = 0;
+    words.forEach(function (word, wi) {
+      var wordEl = document.createElement('span');
+      wordEl.className = 'a-tw-word';
+      for (var c = 0; c < word.length; c++) {
+        var ch = document.createElement('span');
+        ch.className = 'a-tw-ch';
+        ch.textContent = word[c];
+        ch.style.setProperty('--d', Math.round(200 + (pos / last) * spread) + 'ms');
+        wordEl.appendChild(ch);
+        pos++;
+      }
+      inner.appendChild(wordEl);
+      if (wi < words.length - 1) {
+        inner.appendChild(document.createTextNode(' '));
+        pos++;
+      }
+    });
     var caret = document.createElement('span');
     caret.className = 'a-tw-caret';
     caret.setAttribute('aria-hidden', 'true');
