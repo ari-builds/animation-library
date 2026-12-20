@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21 — Slider Carousel | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .carousel-wrap { max-width: 980px; }
+  .demo-stage { padding: 30px 28px; }
+  @media (max-width: 560px) { .demo-stage { padding: 22px 14px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 21</span>
+    <h1>Slider Carousel</h1>
+    <p>A native scroll-snap row: swipe on a phone, or use the arrow buttons on desktop. The track scrolls one card at a time with the browser's own momentum and snap; the progress line tracks position with a transform.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div class="carousel-wrap" data-carousel>
+      <div class="a-carousel-head">
+        <div>
+          <span class="chip" style="margin-bottom:4px">Recent projects</span>
+          <h2 class="sec" style="margin:0">Five cards, no slider library</h2>
+        </div>
+        <div class="a-carousel-nav">
+          <button type="button" data-carousel-prev aria-label="Previous projects" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button type="button" data-carousel-next aria-label="Next projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="a-carousel-track" tabindex="0" aria-label="Recent projects, scrollable">
+        <article class="a-carousel-item">
+          <div class="a-carousel-art c1">Extension</div>
+          <h3>Rear kitchen extension</h3>
+          <p>Six-metre glazed opening and a new roof lantern. Completed in eleven weeks.</p>
+        </article>
+        <article class="a-carousel-item">
+          <div class="a-carousel-art c2">Loft</div>
+          <h3>Dormer loft conversion</h3>
+          <p>Bedroom and ensuite carved from an unused roof space, with a full-width window.</p>
+        </article>
+        <article class="a-carousel-item">
+          <div class="a-carousel-art c3">Renovation</div>
+          <h3>Victorian house refresh</h3>
+          <p>Rewiring, replastering and a new kitchen in a period terrace.</p>
+        </article>
+        <article class="a-carousel-item">
+          <div class="a-carousel-art c4">Garden</div>
+          <h3>Studio and landscaping</h3>
+          <p>Insulated garden office with a timber deck and planting scheme.</p>
+        </article>
+        <article class="a-carousel-item">
+          <div class="a-carousel-art c5">Interior</div>
+          <h3>Open-plan living space</h3>
+          <p>Brick wall removed, new oak floor and a fitted bench along the window.</p>
+        </article>
+      </div>
+
+      <div class="a-carousel-progress" aria-hidden="true"><span></span></div>
+      <div class="a-carousel-swipe" style="margin-top:10px">Swipe to browse &rarr;</div>
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Why native scroll instead of a transform track</h2>
+    <p class="lead">The browser handles touch momentum, snap points, keyboard scrolling and scrollbar hiding. JavaScript only adds the desktop arrows and the progress line — there is no autoplay and the visitor's vertical scroll is never intercepted.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; wrap the track and buttons in <code>[data-carousel]</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

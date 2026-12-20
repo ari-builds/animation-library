@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>19 — Page Loader | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .hero-slab {
+    margin-top: 22px; border-radius: var(--radius); padding: 64px 34px;
+    background: linear-gradient(150deg, #16211c, #234237 58%, #0f4c3a);
+    color: #fff;
+  }
+  .hero-slab h2 { font-size: clamp(26px, 4.6vw, 40px); letter-spacing: -0.025em; line-height: 1.1; margin: 0 0 12px; }
+  .hero-slab p { color: rgba(255,255,255,.78); margin: 0; max-width: 54ch; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 19</span>
+    <h1>Page Loader</h1>
+    <p>A fast 1.2-second curtain on page load: the mark and word settle in, a 140px progress line fills with transform scaleX, then the dark sheet lifts upward on the library easing. Total block time is short, and the exit is CSS-only so the page can never stay covered.</p>
+  </header>
+
+  <section class="hero-slab">
+    <h2>Content is never held hostage</h2>
+    <p>Reload the page to watch the loader clear itself. If JavaScript is slow or animations are disabled by reduced-motion, the overlay is skipped or lifted automatically by CSS.</p>
+    <div class="controls">
+      <button class="btn" type="button" data-loader-replay>Replay loader</button>
+      <a class="btn" href="../../index.html" style="background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)">Back to gallery</a>
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Why the exit is a CSS animation</h2>
+    <p class="lead">A loader that waits for a JavaScript event can strand visitors on a blank sheet when a script fails or a browser throttles timers. Here the lift starts at 1.05s regardless, runs 0.9s, and the script only cleans up the node afterwards. A 2.4s failsafe also removes it and unlocks scroll.</p>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Timing borrowed from the hero entrance</h2>
+    <p class="lead">The inner mark rises 18px and fades in over 0.7s on the soft easing; the bar fills over 0.95s; the sheet lifts 0.9s. These mirror winflowai's settle curves (1.5s / 1.4s on --ease-soft), compressed so the visitor is on real content in about one second.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; the script removes <code>[data-loader]</code> after its CSS exit.
+  </footer>
+</div>
+
+<div class="a-loader" data-loader role="status" aria-label="Loading">
+  <div class="a-loader-inner">
+    <span class="a-loader-mark" aria-hidden="true"></span>
+    <span class="a-loader-word">Northline</span>
+    <span class="a-loader-line"><span></span></span>
+  </div>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

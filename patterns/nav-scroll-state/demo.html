@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18 — Nav Scroll State | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .hero-band {
+    min-height: 78vh; display: flex; align-items: flex-end; padding: 120px 0 56px;
+    background:
+      radial-gradient(900px 420px at 78% 18%, rgba(182, 245, 220, .22), transparent 60%),
+      linear-gradient(160deg, #16211c 0%, #243b32 55%, #0f4c3a 100%);
+    color: #fff;
+  }
+  .hero-band h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.03em; margin: 0 0 12px; max-width: 15ch; }
+  .hero-band p { color: rgba(255, 255, 255, .78); max-width: 52ch; margin: 0; }
+  .sp { height: 60vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .a-nav-locked, .a-nav-locked body { overflow: hidden; }
+  body { padding-top: 0; }
+  .demo-stage { margin-top: 0; }
+</style>
+</head>
+<body>
+<header class="a-nav" data-nav>
+  <div class="a-nav-inner">
+    <a class="a-nav-brand" href="#"><span class="a-nav-mark" aria-hidden="true"></span>Northline</a>
+    <nav class="a-nav-links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="a-nav-cta" href="#contact">Get a quote</a>
+    <button class="a-nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="demo-menu"><i aria-hidden="true"></i></button>
+  </div>
+</header>
+
+<nav class="a-nav-menu" id="demo-menu" data-nav-menu aria-label="Mobile">
+  <a href="#work"><small>01</small><span>Our <b>work</b></span></a>
+  <a href="#services"><small>02</small><b>Services</b></a>
+  <a href="#process"><small>03</small><span>How it <b>works</b></span></a>
+  <a href="#contact"><small>04</small><span>Free <b>quote</b></span></a>
+  <div class="a-nav-menu-foot">hello@example.com<br>Mon–Fri, 8am–6pm</div>
+</nav>
+
+<section class="hero-band">
+  <div class="wrap">
+    <a class="demo-back" href="../../index.html" style="color:rgba(255,255,255,.78);border-color:rgba(255,255,255,.35)">&larr; All patterns</a>
+    <span class="chip" style="color:#b6f5dc">Pattern 18</span>
+    <h1>Nav Scroll State</h1>
+    <p>Scroll down. Once you pass 80px the transparent header turns into a blurred 64px bar in 0.24s. On a phone, the menu drops in from the top with links staggered 60ms apart.</p>
+  </div>
+</section>
+
+<section class="demo-stage wrap" id="work" style="padding-top:80px; padding-bottom:40px;">
+  <h2 class="sec">Solid after 80px</h2>
+  <p class="lead">The header starts transparent with white text over the dark hero. Once the page scrolls, it gains a blurred light background, a hairline shadow, dark text, and shrinks from 76px to 64px — the quadra solid-nav treatment with Stripe's 0.24s navigation timing.</p>
+  <p class="lead">Hover the desktop links to see the 0.35s transform-only underline sweep.</p>
+</section>
+
+<div class="sp">scroll &darr;</div>
+
+<section class="demo-stage wrap" id="services">
+  <h2 class="sec">Links that underline with transform</h2>
+  <p class="lead">No border-width animation: the underline is a 1.5px pseudo-element scaled from 0 to 1 on the X axis over 0.35s on the library easing.</p>
+</section>
+
+<div class="sp">scroll &darr;</div>
+
+<section class="demo-stage wrap" id="process">
+  <h2 class="sec">Mobile menu, transform only</h2>
+  <p class="lead">On a phone tap the burger. The overlay slides from translateY(-100%) to 0 over 0.7s; links rise 20px and fade in with the measured 0.2s / 0.26s / 0.32s / 0.38s stagger. Escape closes and returns focus to the button.</p>
+</section>
+
+<div class="sp">scroll &darr;</div>
+
+<section class="demo-stage wrap" id="contact" style="margin-bottom:60px;">
+  <h2 class="sec">Contact section</h2>
+  <p class="lead">Everything here is plain content; the header stays legible over every background because the solid state activates with blur and contrast.</p>
+</section>
+
+<footer class="demo-foot wrap" style="margin-top:0;">
+  Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; add <code>data-nav</code> to the header and <code>data-nav-menu</code> to the mobile overlay.
+</footer>
+<script src="snippet.js"></script>
+</body>
+</html>

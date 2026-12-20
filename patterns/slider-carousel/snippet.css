@@ -1,0 +1,114 @@
+/* ============================================================
+   Pattern 21 — slider-carousel
+   Native scroll-snap carousel with prev/next buttons and a
+   progress bar. Rebuilt from Stripe's shipped Carousel CSS:
+   overflow-x:auto, scroll-snap-type:x mandatory, hidden scrollbar,
+   touch-action:pan-x pan-y, desktop-only nav arrows (hidden <640px).
+   ============================================================ */
+
+.a-carousel { position: relative; }
+.a-carousel-track {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+  padding: 4px 2px 10px;
+  margin: 0 -2px;
+}
+.a-carousel-track::-webkit-scrollbar { display: none; }
+
+.a-carousel-item {
+  flex: 0 0 84%;
+  max-width: 380px;
+  scroll-snap-align: start;
+  position: relative;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .a-carousel-item { flex-basis: calc((100% - 28px) / 2.2); }
+  .a-carousel-item:last-child { scroll-snap-align: end; }
+}
+@media (min-width: 900px) {
+  .a-carousel-item { flex-basis: calc((100% - 28px) / 3); max-width: none; }
+}
+
+.a-carousel-art {
+  height: 150px;
+  display: grid;
+  place-items: end start;
+  padding: 16px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.a-carousel-art.c1 { background: linear-gradient(135deg, #22483a, #4c876f); }
+.a-carousel-art.c2 { background: linear-gradient(135deg, #2b3a55, #6780a8); }
+.a-carousel-art.c3 { background: linear-gradient(135deg, #6b3f2b, #c08a67); }
+.a-carousel-art.c4 { background: linear-gradient(135deg, #3f3a63, #8679b8); }
+.a-carousel-art.c5 { background: linear-gradient(135deg, #37524f, #78a49d); }
+.a-carousel-item h3 { margin: 16px 18px 6px; font-size: 17px; letter-spacing: -0.01em; }
+.a-carousel-item p { margin: 0 18px 20px; color: var(--ink-2); font-size: 14px; line-height: 1.55; }
+
+.a-carousel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.a-carousel-nav { display: none; gap: 8px; }
+@media (min-width: 640px) { .a-carousel-nav { display: flex; } }
+.a-carousel-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: transform .3s var(--spring), border-color .2s ease, opacity .2s ease;
+}
+.a-carousel-nav button:hover { border-color: var(--ink); }
+.a-carousel-nav button:active { transform: scale(.94); }
+.a-carousel-nav button:disabled { opacity: .35; cursor: default; }
+.a-carousel-nav svg { width: 18px; height: 18px; display: block; }
+.a-carousel-nav button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.a-carousel-progress {
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+.a-carousel-progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--progress, 0));
+  transition: transform .2s linear;
+}
+.a-carousel-swipe {
+  font-size: 12px;
+  color: var(--ink-2);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+@media (min-width: 640px) { .a-carousel-swipe { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-carousel-nav button { transition: none; }
+  .a-carousel-progress span { transition: none; }
+}

@@ -1,0 +1,71 @@
+/* ============================================================
+   Pattern 20 — cursor-follower
+   Desktop-only pointer companion: a small dot tracks the pointer
+   directly and a larger ring trails with a lerp; the ring grows
+   over links, buttons and [data-cursor] targets.
+   Not observed in the 8 reference sources [ASSUMPTION] — built
+   as a progressive enhancement using winflowai's spring easing
+   cubic-bezier(.2,.8,.2,1) and .3s hover transitions.
+   Hidden entirely on touch/coarse pointers and reduced motion.
+   ============================================================ */
+
+.a-cursor-dot,
+.a-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  will-change: transform, opacity;
+  transition: opacity .2s ease;
+}
+.a-cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  background: var(--accent);
+}
+.a-cursor-ring {
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border: 1.5px solid rgba(15, 76, 58, .55);
+  transition: opacity .2s ease, width .3s var(--spring), height .3s var(--spring), margin .3s var(--spring), border-color .3s ease, background-color .3s ease;
+}
+.a-cursor-on .a-cursor-dot,
+.a-cursor-on .a-cursor-ring { opacity: 1; }
+.a-cursor-active .a-cursor-ring {
+  width: 60px;
+  height: 60px;
+  margin: -30px 0 0 -30px;
+  border-color: rgba(15, 76, 58, .8);
+  background: rgba(15, 76, 58, .07);
+}
+.a-cursor-down .a-cursor-ring {
+  width: 30px;
+  height: 30px;
+  margin: -15px 0 0 -15px;
+}
+
+/* Demo-only helper so buttons show the enlarged ring */
+.a-cursor-hint {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 90;
+  font-size: 12px;
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 12px;
+  pointer-events: none;
+}
+@media (hover: none), (pointer: coarse) { .a-cursor-hint { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-cursor-dot, .a-cursor-ring { display: none; }
+}

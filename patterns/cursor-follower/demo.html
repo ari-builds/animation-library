@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>20 — Cursor Follower | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .cursor-stage { display: grid; gap: 18px; }
+  .cursor-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cursor-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: grid; gap: 8px;
+  }
+  .cursor-card h3 { margin: 0; font-size: 18px; }
+  .cursor-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  @media (hover: none), (pointer: coarse) { .cursor-only { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 20</span>
+    <h1>Cursor Follower</h1>
+    <p class="cursor-only">Move your pointer across this page. A small accent dot tracks the cursor while a larger ring trails at 16% per frame and grows over links, buttons and inputs. Touch devices and reduced-motion users never load the extra elements.</p>
+    <p class="cursor-only" style="display:none" id="no-fine-note">This pattern is desktop-only; on touch devices the page behaves normally with no extra cursor.</p>
+  </header>
+
+  <section class="demo-stage cursor-stage">
+    <div class="cursor-card">
+      <h3>Hover the buttons and links</h3>
+      <p>The ring expands from 36px to 60px on the spring curve over 0.3s and compresses to 30px while pressed. The dot follows at 55% per frame so it feels attached to the pointer.</p>
+      <div class="cursor-row">
+        <button class="btn" type="button">Primary action</button>
+        <button class="btn ghost" type="button">Secondary</button>
+        <a class="btn ghost" href="#cursor-target">Anchor link</a>
+      </div>
+    </div>
+    <div class="cursor-card" id="cursor-target">
+      <h3>Why no custom cursor image?</h3>
+      <p>The native pointer stays visible and usable. The follower is an additive ring and dot with <code>pointer-events: none</code>, so forms, text selection and accessibility tools are unaffected.</p>
+      <label style="font-size:13px;color:var(--ink-2);display:grid;gap:6px;max-width:320px;">Try it over an input
+        <input type="text" placeholder="Type here" style="font:inherit;padding:12px 14px;min-height:48px;border:1px solid var(--line);border-radius:10px;">
+      </label>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>. No markup required; the script creates the dot and ring.
+  </footer>
+</div>
+<span class="a-cursor-hint">Move the pointer &mdash; desktop only</span>
+<script src="snippet.js"></script>
+<script>
+  if (matchMedia('(hover: none), (pointer: coarse)').matches) {
+    document.querySelectorAll('.cursor-only').forEach(function (el) { el.style.display = 'block'; });
+  }
+</script>
+</body>
+</html>

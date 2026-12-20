@@ -1,0 +1,208 @@
+/* ============================================================
+   Pattern 18 — nav-scroll-state
+   Fixed header that starts transparent over the hero and turns
+   into a blurred solid bar once the page scrolls. Mobile menu
+   drops in with staggered links.
+   Measured from: quadra .nav.solid (blur 18px, height 64px),
+   stripe --navigation-duration .24s / cubic-bezier(.45,.05,.55,.95),
+   meridian menu (link rise .7s, delays .2s/.26s/.32s/.38s),
+   winflowai nav.js (one-frame class add, 220ms close, Escape).
+   ============================================================ */
+
+.a-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 80;
+  color: #fff;
+  transition:
+    background-color .24s cubic-bezier(.45, .05, .55, .95),
+    box-shadow .24s cubic-bezier(.45, .05, .55, .95),
+    color .24s cubic-bezier(.45, .05, .55, .95);
+}
+.a-nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  transition: height .24s cubic-bezier(.45, .05, .55, .95);
+}
+.a-nav.solid {
+  color: var(--ink);
+  background: rgba(244, 245, 242, .9);
+  box-shadow: 0 1px 0 var(--line);
+  -webkit-backdrop-filter: saturate(1.4) blur(18px);
+  backdrop-filter: saturate(1.4) blur(18px);
+}
+.a-nav.solid .a-nav-inner { height: 64px; }
+
+.a-nav-brand {
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+.a-nav-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: currentColor;
+  display: inline-grid;
+  place-items: center;
+  font-size: 12px;
+  color: inherit;
+  position: relative;
+}
+.a-nav-mark::after { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--accent); }
+
+.a-nav-links {
+  display: none;
+  align-items: center;
+  gap: 30px;
+  margin-left: auto;
+}
+.a-nav-links a {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  opacity: .92;
+  padding: 6px 0;
+  transition: opacity .3s var(--ease);
+}
+.a-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform .35s var(--ease);
+}
+.a-nav-links a:hover { opacity: 1; }
+.a-nav-links a:hover::after,
+.a-nav-links a:focus-visible::after { transform: scaleX(1); }
+
+.a-nav-cta {
+  display: none;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  background: #fff;
+  color: #141a17;
+  transition: transform .3s var(--spring), background-color .24s ease;
+}
+.a-nav.solid .a-nav-cta { background: var(--ink); color: #fff; }
+.a-nav-cta:active { transform: scale(.97); }
+
+.a-nav-burger {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: none;
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.a-nav-burger i {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  position: relative;
+  transition: transform .25s ease, opacity .2s ease;
+}
+.a-nav-burger i::before,
+.a-nav-burger i::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform .25s ease;
+}
+.a-nav-burger i::before { transform: translateY(-5px); }
+.a-nav-burger i::after { transform: translateY(5px); }
+.a-nav.menu-open .a-nav-burger i { background: transparent; }
+.a-nav.menu-open .a-nav-burger i::before { transform: translateY(0) rotate(45deg); }
+.a-nav.menu-open .a-nav-burger i::after { transform: translateY(0) rotate(-45deg); }
+
+/* Mobile menu: full-height overlay drops down with transform only. */
+.a-nav-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 79;
+  background: rgba(244, 245, 242, .97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 96px 28px 40px;
+  color: var(--ink);
+  transform: translateY(-100%);
+  visibility: hidden;
+  transition: transform .7s var(--ease), visibility 0s .7s;
+}
+.a-nav-menu.open {
+  transform: translateY(0);
+  visibility: visible;
+  transition: transform .7s var(--ease), visibility 0s 0s;
+}
+.a-nav-menu a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: clamp(28px, 8vw, 40px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.a-nav-menu a b { font-weight: 700; }
+.a-nav-menu a small { font-size: 12px; letter-spacing: .2em; color: var(--accent); font-weight: 600; }
+.a-nav-menu.open a { opacity: 1; transform: none; }
+.a-nav-menu.open a:nth-child(1) { transition-delay: .2s; }
+.a-nav-menu.open a:nth-child(2) { transition-delay: .26s; }
+.a-nav-menu.open a:nth-child(3) { transition-delay: .32s; }
+.a-nav-menu.open a:nth-child(4) { transition-delay: .38s; }
+.a-nav-menu-foot { margin-top: 30px; font-size: 14px; color: var(--ink-2); opacity: 0; transition: opacity .6s .45s; }
+.a-nav-menu.open .a-nav-menu-foot { opacity: 1; }
+
+@media (min-width: 820px) {
+  .a-nav-links, .a-nav-cta { display: inline-flex; }
+  .a-nav-burger { display: none; }
+  .a-nav-menu { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-nav, .a-nav-inner, .a-nav-links a::after, .a-nav-cta, .a-nav-menu, .a-nav-menu a, .a-nav-menu-foot { transition: none; }
+  .a-nav-menu a { opacity: 1; transform: none; }
+}
