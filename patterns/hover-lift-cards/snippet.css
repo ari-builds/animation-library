@@ -1,0 +1,52 @@
+/* ============================================================
+   Pattern 10 — hover-lift-cards
+   Card lifts on hover with a soft shadow, presses down on
+   click. Measured from the reference hover systems: lift
+   .45s (meridian `transform .45s var(--ease)`), press .15s
+   (northlight `transform .15s`), spring release (winflowai
+   `--spring` cubic-bezier(.2,.8,.2,1)).
+
+   Works with touch: :active does the press, :hover is inert on
+   touch devices (no sticky-hover trap thanks to the media query).
+   ============================================================ */
+
+.lift {
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #dfe3dd);
+  border-radius: var(--radius, 14px);
+  transition:
+    transform .45s var(--ease),
+    box-shadow .45s var(--ease),
+    border-color .3s ease;
+  will-change: transform;
+}
+
+.lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(14, 23, 20, .12);
+  border-color: #cbd2ca;
+}
+
+.lift:active {
+  transform: translateY(-2px) scale(.985);
+  box-shadow: 0 8px 18px rgba(14, 23, 20, .10);
+  transition-duration: .15s;
+}
+
+/* Keyboard parity: visible focus ring follows the hover lift. */
+.lift:focus-within,
+.lift:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(14, 23, 20, .12), 0 0 0 3px rgba(15, 76, 58, .25);
+  outline: none;
+}
+
+/* Touch devices: skip the hover lift, keep the press. */
+@media (hover: none) {
+  .lift:hover { transform: none; box-shadow: none; }
+  .lift:active { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lift, .lift:hover, .lift:active { transform: none; transition: none; }
+}

@@ -1,0 +1,68 @@
+/* ============================================================
+   Pattern 11 — button-shine
+   A light sweep crosses the primary button on load (once) and
+   on hover. Measured from meridian (`shine 4.5s 2.5s infinite`
+   on its hero CTA) and northlight (`sh 3.6s 2s infinite`);
+   ours plays once on load + a faster pass on hover.
+
+   Markup: <a class="btn-shine" href="#">Book a survey</a>
+   ============================================================ */
+
+.btn-shine {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  overflow: hidden;          /* clips the sweep to the pill */
+  isolation: isolate;
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  min-height: 48px;
+  padding: 14px 26px;
+  border-radius: 999px;
+  background: var(--accent, #0f4c3a);
+  color: #fff;
+  text-decoration: none;
+  transition: background var(--t-color, .18s) ease, transform var(--t-move, .3s) var(--ease, ease);
+}
+
+.btn-shine:hover { background: #0b3b2c; }
+.btn-shine:active { transform: scale(.97); }
+
+/* the sweep: a skewed translucent band crossing left to right */
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -80%;
+  width: 45%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, .34), transparent);
+  transform: skewX(-18deg);
+  pointer-events: none;
+}
+
+/* one pass 2.5s after load (meridian delays its first shine 2.5s;
+   we run 1.6s so the hero CTA gets it while still in view) */
+.btn-shine::after { animation: bshine 1.1s var(--ease, ease) 1.6s both; }
+
+/* faster pass on hover */
+.btn-shine:hover::after { animation: bshine .7s var(--ease, ease) 0s both; }
+
+@keyframes bshine {
+  from { left: -80%; }
+  to   { left: 135%; }
+}
+
+/* Touch: keep the load pass, drop the hover-only extra. */
+@media (hover: none) {
+  .btn-shine:hover::after { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { animation: none !important; }
+}

@@ -1,0 +1,164 @@
+[
+  {
+    "pattern": "clip-image-reveal",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "count-up",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "hero-entrance",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "parallax-drift",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "scroll-progress",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "scroll-reveal",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "split-word-reveal",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "stagger-grid",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "sticky-stack-cards",
+    "browser": "chromium 1440",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "clip-image-reveal",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "count-up",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "hero-entrance",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "parallax-drift",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "scroll-progress",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "scroll-reveal",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "split-word-reveal",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  },
+  {
+    "pattern": "stagger-grid",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": true,
+    "reShown": true,
+    "errors": []
+  },
+  {
+    "pattern": "sticky-stack-cards",
+    "browser": "webkit 390",
+    "overflow": 0,
+    "stuck": [],
+    "reHidden": null,
+    "reShown": null,
+    "errors": []
+  }
+]
