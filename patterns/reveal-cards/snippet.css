@@ -1,0 +1,47 @@
+/* ============================================================
+   Pattern 12 — reveal-cards (hover-reveal card copy)
+   A card's paragraph and link fade+rise in on hover or keyboard
+   focus. Technique measured from meridian's card hover rules
+   (opacity/transform .3s, easing cubic-bezier(.22,1,.36,1)) and
+   northlight's expandable-card pattern. Hidden start state only
+   on hover-capable pointers so touch users never lose content.
+
+   Markup:
+     <article class="rcard"><h3>...</h3><p>...</p><a href="#">...</a></article>
+   ============================================================ */
+
+.rcard { position: relative; }
+.rcard p { transition: opacity .3s var(--ease), transform .3s var(--ease); }
+.rcard a { transition: opacity .3s var(--ease), transform .35s var(--ease); }
+
+@media (hover: hover) and (pointer: fine) {
+  .a-on .rcard p {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .a-on .rcard a {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .a-on .rcard:hover p,
+  .a-on .rcard:focus-within p,
+  .a-on .rcard:focus p {
+    opacity: 1;
+    transform: none;
+  }
+  .a-on .rcard:hover a,
+  .a-on .rcard:focus-within a,
+  .a-on .rcard:focus a {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Reduced motion: final state immediately, no transition. */
+@media (prefers-reduced-motion: reduce) {
+  .rcard p, .rcard a {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

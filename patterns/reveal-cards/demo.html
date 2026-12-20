@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 — Hover-Reveal Cards | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+  .rcard {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 26px 24px;
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color .3s var(--ease), box-shadow .3s var(--ease);
+  }
+  .rcard:hover, .rcard:focus-within { border-color: #c5cdc6; box-shadow: 0 10px 28px rgba(20,26,23,.06); }
+  .rcard .num { font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent); }
+  .rcard h3 { margin: 14px 0 0; font-size: 18px; }
+  .rcard p { font-size: 14px; flex: 1; }
+  .rcard a { font-size: 14px; font-weight: 600; }
+  .note { font-size: 13px; color: var(--ink-2); margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 12</span>
+    <h1>Hover-Reveal Cards</h1>
+    <p>Hover or focus a card and its supporting line and link rise into view over 300ms. On touch screens the copy stays visible so nothing is hidden behind a hover that never happens.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div class="grid" data-reveal-cards>
+      <article class="rcard" tabindex="0">
+        <span class="num">01</span>
+        <h3>Kitchen extension</h3>
+        <p>Structural steel, glazed roof and a two-tone joinery run.</p>
+        <a href="#">View project &rarr;</a>
+      </article>
+      <article class="rcard" tabindex="0">
+        <span class="num">02</span>
+        <h3>Loft conversion</h3>
+        <p>Rear dormer with en-suite and a full-height stair void.</p>
+        <a href="#">View project &rarr;</a>
+      </article>
+      <article class="rcard" tabindex="0">
+        <span class="num">03</span>
+        <h3>Lower-ground floor</h3>
+        <p>Tanked basement with a sunken light well and media wall.</p>
+        <a href="#">View project &rarr;</a>
+      </article>
+    </div>
+    <p class="note">On a phone the paragraph and link are always shown (hover-capable devices only get the hidden start state).</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;article class="rcard"&gt;</code> with an <code>h3</code>, <code>p</code> and <code>a</code>, plus <code>snippet.css</code> and <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

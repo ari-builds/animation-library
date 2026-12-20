@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 — Marquee | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .band { background: var(--card); border-block: 1px solid var(--line); padding: 28px 0; }
+  .band + .band { border-top: 0; }
+  .mq-list li { font-weight: 700; font-size: 20px; letter-spacing: -.02em; color: #3d4641; white-space: nowrap; }
+  .mq-list li span { color: var(--accent); }
+  .mq-list li::after { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); margin-left: 56px; vertical-align: middle; }
+  .mq.rev .mq-track { animation-direction: reverse; }
+  .note { font-size: 13px; color: var(--ink-2); margin: 20px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 13</span>
+    <h1>Marquee</h1>
+    <p>A seamless logo or keyword strip: 34s per loop, paused on hover so a visitor can read it. No scroll-jacking, no cloned assets.</p>
+  </header>
+
+  <div class="band">
+    <div class="mq" style="--mq-duration:34s; --mq-gap:56px">
+      <div class="mq-track">
+        <ul class="mq-list">
+          <li>Extensions</li><li>Loft <span>conversions</span></li><li>Basements</li><li>Renovations</li><li>Kitchens</li><li>Landscaping</li>
+        </ul>
+        <ul class="mq-list" aria-hidden="true">
+          <li>Extensions</li><li>Loft <span>conversions</span></li><li>Basements</li><li>Renovations</li><li>Kitchens</li><li>Landscaping</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="mq rev" style="--mq-duration:42s; --mq-gap:44px">
+      <div class="mq-track">
+        <ul class="mq-list" style="font-size:16px">
+          <li>Design and build</li><li>Planning drawings</li><li>Structural engineering</li><li>Party wall</li><li>Building control</li>
+        </ul>
+        <ul class="mq-list" aria-hidden="true" style="font-size:16px">
+          <li>Design and build</li><li>Planning drawings</li><li>Structural engineering</li><li>Party wall</li><li>Building control</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <section class="demo-stage">
+    <h2 class="sec">Two measured speeds</h2>
+    <p class="lead">The first band runs at 34s per loop (northlight), the second at 42s (winflowai) in reverse. Hover either band to pause. With reduced motion the track stops and the strip becomes horizontally scrollable instead.</p>
+    <p class="note">Keep the second list identical and <code>aria-hidden="true"</code>; the animation translates the track by exactly -50%, so the seam is invisible.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;div class="mq"&gt;</code> with a doubled <code>.mq-list</code> inside <code>.mq-track</code>, plus <code>snippet.css</code>. Set <code>--mq-duration</code> per band.
+  </footer>
+</div>
+</body>
+</html>

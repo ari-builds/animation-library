@@ -1,0 +1,48 @@
+/* ============================================================
+   Pattern 13 — marquee
+   Seamless horizontal logo/text strip. Track holds the list
+   twice; translateX(-50%) loops without a visible jump.
+   Measured from winflowai (`marquee 42s linear infinite`) and
+   northlight (`mq 34s linear infinite`).
+
+   Markup:
+     <div class="mq" style="--mq-duration:34s">
+       <div class="mq-track">
+         <ul class="mq-list"> ... </ul>
+         <ul class="mq-list" aria-hidden="true"> ...same... </ul>
+       </div>
+     </div>
+   ============================================================ */
+
+.mq {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.mq-track {
+  display: flex;
+  width: max-content;
+  animation: mq-scroll var(--mq-duration, 34s) linear infinite;
+  will-change: transform;
+}
+.mq-list {
+  display: flex;
+  align-items: center;
+  gap: var(--mq-gap, 56px);
+  margin: 0;
+  padding: 0 var(--mq-gap, 56px) 0 0;
+  list-style: none;
+}
+.mq-list li { flex: none; }
+.mq:hover .mq-track,
+.mq:focus-within .mq-track { animation-play-state: paused; }
+
+@keyframes mq-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-50%, 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mq-track { animation: none; }
+  .mq { overflow-x: auto; }
+}
