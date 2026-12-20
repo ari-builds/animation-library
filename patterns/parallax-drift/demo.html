@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 — Parallax Drift | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .psec { min-height: 72vh; display: grid; align-content: center; padding: 80px 0; }
+  .psec.dark { color: #f2f5f3; }
+  .psec.dark p { color: #b9c2bc; }
+  .bg-a { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Crect width='1200' height='600' fill='%230e1714'/%3E%3Ccircle cx='900' cy='150' r='260' fill='%231b3529'/%3E%3Ccircle cx='240' cy='470' r='200' fill='%23142a20'/%3E%3Crect y='540' width='1200' height='60' fill='%23b6f5dc' opacity='.08'/%3E%3C/svg%3E"); }
+  .bg-b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 600'%3E%3Crect width='1200' height='600' fill='%23e7ebe5'/%3E%3Cpath d='M0 420 L300 300 L600 430 L900 260 L1200 380 L1200 600 L0 600 Z' fill='%23cfdbd2'/%3E%3Cpath d='M0 500 L400 420 L800 520 L1200 440 L1200 600 L0 600 Z' fill='%23b7c9bd'/%3E%3C/svg%3E"); }
+  .sp { height: 40vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 09</span>
+    <h1>Parallax Drift</h1>
+    <p>Backgrounds crawl slower than the page; text stays still. Scroll down and back up.</p>
+  </header>
+</div>
+
+<section class="psec dark">
+  <div class="psec-bg bg-a" data-parallax="0.18"></div>
+  <div class="wrap">
+    <span class="chip" style="color:#b6f5dc">Case study</span>
+    <h2 class="sec">A dormer that doubled the floor plate</h2>
+    <p>Seven weeks on site, one dedicated team, planning approved first pass.</p>
+  </div>
+</section>
+
+<div class="sp">scroll &darr;</div>
+
+<section class="psec">
+  <div class="psec-bg bg-b" data-parallax="0.12"></div>
+  <div class="wrap">
+    <span class="chip">Numbers</span>
+    <h2 class="sec">Fixed price, weekly photos, no surprises</h2>
+    <p>Every quote is line-itemed. Every week ends with a photo set and a one-paragraph update.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;div class="psec-bg" data-parallax="0.18"&gt;&lt;/div&gt;</code> inside a <code>.psec</code> section plus <code>snippet.css</code> + <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

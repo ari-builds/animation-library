@@ -1,0 +1,44 @@
+/* ============================================================
+   Pattern 08 — sticky-stack-cards
+   Cards pin at a fixed top offset and the next card slides over
+   them as you scroll. Pure CSS (sticky + scroll space per item)
+   — measured from quadra: cards at top:110px / 120px,
+   aspect-ratio 4/4.6, radius 26px; northlight's full-height
+   sticky section at top:0 / 100svh.
+
+   Markup:
+     <div class="stack">
+       <div class="stack-item"><article class="stack-card">...</article></div>
+       ... (2-4 items)
+     </div>
+   ============================================================ */
+
+.stack { --stack-top: 110px; }
+
+.stack-item {
+  /* each item owns a viewport of scroll so the card has room to
+     slide in and sit; last item needs less or the page dead-ends */
+  min-height: 96svh;
+  display: grid;
+}
+
+.stack-card {
+  position: sticky;
+  top: var(--stack-top);
+  align-self: start;
+  background: var(--card, #fff);
+  border: 1px solid var(--line, #dfe3dd);
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(14, 23, 20, .14);
+}
+
+/* cards lower in the stack sit slightly darker so overlaps read */
+.stack-item:nth-child(2) .stack-card { margin-top: 12px; }
+.stack-item:nth-child(3) .stack-card { margin-top: 24px; }
+
+@media (max-width: 700px) {
+  .stack { --stack-top: 72px; }           /* shorter header on phones */
+  .stack-item { min-height: 84svh; }
+  .stack-card { border-radius: 18px; }
+}

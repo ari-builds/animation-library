@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 — Count-Up Stat | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>.sp { height: 55vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 07</span>
+    <h1>Count-Up Stat</h1>
+    <p>Scroll down: the stats tick to their targets over 1.7s with an ease-out curve. Scroll back up and down to see the once-only default; the third block has <code>data-replay</code>.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <div class="stats">
+      <div class="stat"><div class="num"><span data-count="86">0</span><sup>k</sup></div><div class="l">Average value added to the home</div></div>
+      <div class="stat"><div class="num"><span data-count="7">0</span><small> wks</small></div><div class="l">Typical build on site</div></div>
+      <div class="stat"><div class="num"><span data-count="412" data-replay>0</span></div><div class="l">Lofts finished since 2011 (replays)</div></div>
+      <div class="stat"><div class="num"><span data-count="4.9" data-dec="1">0</span></div><div class="l">Average client rating</div></div>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;span data-count="380"&gt;0&lt;/span&gt;</code> plus <code>snippet.css</code> + <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

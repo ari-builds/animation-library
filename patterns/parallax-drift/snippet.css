@@ -1,0 +1,30 @@
+/* ============================================================
+   Pattern 09 — parallax-drift
+   Section-with-background scaffold. The JS (snippet.js) drives
+   the transform; this CSS keeps the layer oversized so the
+   drift never exposes an edge.
+   ============================================================ */
+
+.psec {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* own stacking context; sticky sections nearby stay clean */
+}
+
+.psec-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  will-change: transform;
+  /* 16% oversize: drift is clamped to ±1.2 × factor × 200px ≈ 43px
+     at the default factor, so 16% covers it on any viewport */
+  top: -8%;
+  bottom: -8%;
+  height: 116%;
+  background-size: cover;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .psec-bg { will-change: auto; transform: none !important; top: 0; bottom: 0; height: 100%; }
+}

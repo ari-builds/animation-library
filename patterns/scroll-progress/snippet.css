@@ -1,0 +1,32 @@
+/* ============================================================
+   Pattern 06 — scroll-progress
+   Fixed progress bar along the top edge + a readout of how far
+   down the page you are. Measured from northlight/meridian/
+   quadra shipped JS (scrollY / scrollHeight rAF loop) and the
+   reference bar widths.
+
+   Markup: <div class="sprog" aria-hidden="true"><span></span></div>
+   ============================================================ */
+
+.sprog {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: transparent;
+}
+
+.sprog span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent, #0f4c3a);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sprog span { transition: none; }
+}

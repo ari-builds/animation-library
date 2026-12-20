@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 — Sticky Stack Cards | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .stack-card { padding: 34px; min-height: 380px; }
+  .stack-card .chip { margin-bottom: 10px; }
+  .stack-card h3 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 30px); letter-spacing: -.02em; }
+  .stack-card p { margin: 0; color: var(--ink-2); max-width: 52ch; }
+  .stack-card .meta { display: flex; gap: 18px; margin-top: 22px; font-size: 13px; color: var(--ink-2); flex-wrap: wrap; }
+  .stack-card .meta b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 08</span>
+    <h1>Sticky Stack Cards</h1>
+    <p>Scroll: each card pins at 110px and the next one slides over it. Pure CSS sticky — no script on this page at all.</p>
+  </header>
+
+  <div class="stack">
+    <div class="stack-item">
+      <article class="stack-card">
+        <span class="chip">Step 1 — Survey</span>
+        <h3>Measured survey and feasibility</h3>
+        <p>A full measured survey, structural read of the existing building, and a feasibility conversation about what the space can become — before any design fee.</p>
+        <div class="meta"><span><b>Week 1</b></span><span><b>Free</b> for booked projects</span></div>
+      </article>
+    </div>
+    <div class="stack-item">
+      <article class="stack-card">
+        <span class="chip">Step 2 — Design</span>
+        <h3>Drawings, structure, planning</h3>
+        <p>Architectural drawings, structural calculations and the planning application handled in-house, so nothing is outsourced to a chain of consultants.</p>
+        <div class="meta"><span><b>Weeks 2&ndash;6</b></span><span>Included in fixed price</span></div>
+      </article>
+    </div>
+    <div class="stack-item" style="min-height:70svh">
+      <article class="stack-card">
+        <span class="chip">Step 3 — Build</span>
+        <h3>One dedicated site team</h3>
+        <p>The same site manager from breakout to handover, weekly photo updates, and a joint snagging walkthrough before the final payment.</p>
+        <div class="meta"><span><b>Typically 7 weeks on site</b></span><span>12-month workmanship warranty</span></div>
+      </article>
+    </div>
+  </div>
+
+  <footer class="demo-foot">
+    Drop-in: <code>.stack &gt; .stack-item &gt; .stack-card</code> markup plus <code>snippet.css</code>. No JS.
+  </footer>
+</div>
+</body>
+</html>
