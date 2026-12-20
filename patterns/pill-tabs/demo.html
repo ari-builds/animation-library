@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 — Pill Tabs | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .panel-card {
+    background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 24px;
+  }
+  .panel-card h3 { margin: 0 0 8px; font-size: 18px; letter-spacing: -0.01em; }
+  .panel-card p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+  .panel-card ul { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .panel-card li { font-size: 14px; color: var(--ink-2); padding-left: 18px; position: relative; }
+  .panel-card li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 15</span>
+    <h1>Pill Tabs</h1>
+    <p>Segmented tabs with a white pill that slides between options in 0.4s on the library easing. Arrow keys move between tabs; the underline and colour states change in 0.25s.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div data-tabs>
+      <div class="a-tabs" role="tablist" aria-label="Service details">
+        <button class="a-tabs-btn on" type="button" aria-selected="true">Design</button>
+        <button class="a-tabs-btn" type="button" aria-selected="false">Build</button>
+        <button class="a-tabs-btn" type="button" aria-selected="false">Support</button>
+      </div>
+      <div class="a-tab-panel">
+        <div class="panel-card">
+          <h3>Design phase</h3>
+          <p>Structure, copy and visual direction are agreed before a line of code is written. The sliding pill gives visitors a clear location cue without a heavy underline animation.</p>
+          <ul><li>Two-page sitemap and section outline</li><li>Type scale and colour tokens</li><li>Mobile-first wireframes at 390px</li></ul>
+        </div>
+      </div>
+      <div class="a-tab-panel" hidden>
+        <div class="panel-card">
+          <h3>Build phase</h3>
+          <p>Semantic markup, measured spacing and tested interactions. Every block is checked on iPhone WebKit and desktop Chromium before launch.</p>
+          <ul><li>Responsive build with no layout shift</li><li>Forms routed to the client inbox</li><li>Accessibility and reduced-motion passes</li></ul>
+        </div>
+      </div>
+      <div class="a-tab-panel" hidden>
+        <div class="panel-card">
+          <h3>Support phase</h3>
+          <p>Post-launch edits, monitoring and small improvements, with a short turnaround on content changes.</p>
+          <ul><li>Monthly plugin and content updates</li><li>Search performance check</li><li>Priority email support</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; wrap tabs and panels in <code>[data-tabs]</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

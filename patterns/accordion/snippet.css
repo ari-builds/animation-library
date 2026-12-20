@@ -1,0 +1,85 @@
+/* ============================================================
+   Pattern 14 — accordion
+   Disclosure list. Panels open by animating grid-template-rows
+   0fr -> 1fr (the measured reference technique) inside an
+   overflow-hidden row; chevron/icon rotates with transform.
+   Measured from: northlight (.fq .a: .6s), quadra (.fq-b: .55s),
+   winflowai (.qa icon rotate 45deg .3s).
+   Progressive: without JS every panel is expanded.
+   ============================================================ */
+
+.a-acc { border-top: 1px solid var(--line); }
+.a-acc-item { border-bottom: 1px solid var(--line); }
+
+.a-acc-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 2px;
+  min-height: 48px;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.01em;
+  text-align: left;
+  color: var(--ink);
+  cursor: pointer;
+}
+.a-acc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.a-acc-icon {
+  position: relative;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: var(--bg);
+  transition: transform .5s var(--ease), background-color .3s var(--ease), color .3s var(--ease);
+}
+.a-acc-icon::before,
+.a-acc-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 1.75px;
+  margin: -0.875px 0 0 -6px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.a-acc-icon::after { transform: rotate(90deg); }
+.a-acc-item.open .a-acc-icon { transform: rotate(135deg); background: var(--accent); color: #fff; }
+.a-acc-item.open .a-acc-icon::after { transform: rotate(0deg); }
+
+/* Panel: 0fr collapsed, 1fr open. The transition is the measured
+   grid-template-rows technique; the inner row clips overflow. */
+.a-acc-panel {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.a-acc-panel > div { overflow: hidden; }
+.a-acc-panel p {
+  margin: 0;
+  padding: 0 40px 20px 2px;
+  max-width: 64ch;
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Only collapse once JS has wired the buttons. */
+.a-acc-ready .a-acc-panel {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .6s var(--ease);
+}
+.a-acc-ready .a-acc-item.open .a-acc-panel { grid-template-rows: 1fr; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-acc-ready .a-acc-panel { transition: none; }
+  .a-acc-icon { transition: none; }
+}

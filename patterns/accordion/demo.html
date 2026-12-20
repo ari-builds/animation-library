@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 — Accordion | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .demo-stage { padding: 28px 34px; }
+  @media (max-width: 560px) { .demo-stage { padding: 18px 18px; } }
+  .note { font-size: 13px; color: var(--ink-2); margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 14</span>
+    <h1>Accordion</h1>
+    <p>Frequently asked questions that open with the measured <code>grid-template-rows</code> transition — 0.6s on the standard easing — and a 135&deg; icon turn. Tap any question.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div class="a-acc" data-accordion>
+      <div class="a-acc-item open">
+        <button class="a-acc-btn" type="button" aria-expanded="true">How does the open/close motion work?<span class="a-acc-icon" aria-hidden="true"></span></button>
+        <div class="a-acc-panel"><div><p>The panel is a CSS grid row that animates from <code>0fr</code> to <code>1fr</code> over 0.6s on the library easing. The inner wrapper clips overflow, so the answer height is never measured in JavaScript and never jumps.</p></div></div>
+      </div>
+      <div class="a-acc-item">
+        <button class="a-acc-btn" type="button" aria-expanded="false">What happens without JavaScript?<span class="a-acc-icon" aria-hidden="true"></span></button>
+        <div class="a-acc-panel"><div><p>Every panel stays expanded. The collapsed state is gated behind a class that only the script adds, so a failed or blocked script never hides your answers from visitors or search engines.</p></div></div>
+      </div>
+      <div class="a-acc-item">
+        <button class="a-acc-btn" type="button" aria-expanded="false">Where do the timings come from?<span class="a-acc-icon" aria-hidden="true"></span></button>
+        <div class="a-acc-panel"><div><p>0.6s from northlight's shipped FAQ rules (<code>grid-template-rows .6s var(--ease)</code>), 0.55s from quadra's FAQ, and the icon turn from northlight's 135&deg; rotation plus winflowai's 45&deg; details marker. See the table in the README.</p></div></div>
+      </div>
+      <div class="a-acc-item">
+        <button class="a-acc-btn" type="button" aria-expanded="false">Can only one item stay open?<span class="a-acc-icon" aria-hidden="true"></span></button>
+        <div class="a-acc-panel"><div><p>Add <code>data-single</code> to the accordion container. Tapping a new question closes the previous one using the same transition; the markup and ARIA state stay in sync.</p></div></div>
+      </div>
+    </div>
+    <p class="note">Keyboard: Tab to a question, Enter or Space to toggle. Reduced motion removes the transition.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; wrap items in <code>[data-accordion]</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

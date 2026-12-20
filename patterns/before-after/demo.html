@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 — Before / After | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .ba-wrap { max-width: 860px; margin: 0 auto; }
+  .ba-cap { display: flex; justify-content: space-between; gap: 16px; margin-top: 14px; font-size: 13px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 16</span>
+    <h1>Before / After Compare</h1>
+    <p>Drag the handle — or tab to it and use the arrow keys — to wipe between two layers. Direct manipulation with no timed transition, so it feels instant under the finger.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div class="ba-wrap">
+      <div class="a-ba" data-ba>
+        <img src="before.svg" alt="Room before renovation: bare walls, boxes and a ladder" width="1200" height="800">
+        <img class="a-ba-after" src="after.svg" alt="Room after renovation: window, sofa, rug and plant" width="1200" height="800">
+        <span class="a-ba-label before">Before</span>
+        <span class="a-ba-label after">After</span>
+        <span class="a-ba-line" aria-hidden="true"></span>
+        <button class="a-ba-handle" type="button" role="slider" aria-label="Reveal before or after image" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+        </button>
+      </div>
+      <div class="ba-cap"><span>Before: stripped back to brick and boards</span><span>After: glazed, furnished, lit</span></div>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; give the wrapper <code>data-ba</code> and two stacked images (second gets <code>.a-ba-after</code>).
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>
