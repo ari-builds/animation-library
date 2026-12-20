@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 — Clip-Path Image Reveal | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .sp { height: 45vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .wide { aspect-ratio: 16 / 8.5; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 620px) { .duo { grid-template-columns: 1fr; } .wide { aspect-ratio: 16/10; } }
+  .duo figure { aspect-ratio: 4 / 3; }
+  figcaption { font-size: 13px; color: var(--ink-2); margin-top: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 04</span>
+    <h1>Clip-Path Image Reveal</h1>
+    <p>The mask opens from an inset rounded rectangle while the photo settles from a 1.12 zoom. Scroll down and back up to replay.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <figure class="cimg wide" data-clip>
+    <img alt="Rendered interior with staircase" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 425'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%230e1714'/%3E%3Cstop offset='1' stop-color='%232c4a3c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='425' fill='url(%23a)'/%3E%3Crect x='90' y='120' width='220' height='305' fill='%23f4f5f2' opacity='.14'/%3E%3Crect x='330' y='60' width='150' height='365' fill='%23f4f5f2' opacity='.08'/%3E%3Crect x='510' y='160' width='200' height='265' fill='%23b6f5dc' opacity='.2'/%3E%3Crect x='0' y='392' width='800' height='33' fill='%23141a17' opacity='.5'/%3E%3C/svg%3E">
+  </figure>
+
+  <section class="demo-stage">
+    <h2 class="sec">Work grid</h2>
+    <p class="lead">Two-up with captions; add the stagger-grid engine on the parent for a cascade.</p>
+    <div class="duo">
+      <figure class="cimg" data-clip>
+        <img alt="Loft conversion sketch" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23e7ebe5'/%3E%3Cpath d='M40 250 L200 80 L360 250' fill='none' stroke='%230f4c3a' stroke-width='10'/%3E%3Crect x='150' y='150' width='100' height='100' fill='%230f4c3a' opacity='.25'/%3E%3C/svg%3E">
+        <figcaption>Dormer design, north London</figcaption>
+      </figure>
+      <figure class="cimg" data-clip>
+        <img alt="Kitchen extension photo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect width='400' height='300' fill='%23141a17'/%3E%3Crect x='30' y='190' width='340' height='80' fill='%23b6f5dc' opacity='.3'/%3E%3Crect x='60' y='60' width='120' height='90' fill='%23f4f5f2' opacity='.12'/%3E%3Ccircle cx='310' cy='105' r='42' fill='%23f4f5f2' opacity='.15'/%3E%3C/svg%3E">
+        <figcaption>Rear extension, finished 2025</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;figure class="cimg" data-clip&gt;&lt;img ...&gt;&lt;/figure&gt;</code> plus <code>snippet.css</code> + <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 — Hero Entrance | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  body { background: #0e1714; color: #f2f5f3; }
+  .demo-back { color: #a9b3ad; border-color: #2c3a33; }
+  .demo-back:hover { color: #fff; }
+  .hero {
+    min-height: 92svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 96px 0 48px;
+  }
+  .hero-badge {
+    display: inline-flex; align-self: flex-start;
+    font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: #b6f5dc; border: 1px solid #2c4a3c; border-radius: 999px; padding: 7px 14px;
+    margin-bottom: 22px;
+  }
+  .hero-h { font-size: clamp(38px, 7.4vw, 72px); line-height: 1.02; letter-spacing: -.03em; margin: 0 0 18px; max-width: 14ch; }
+  .hero-sub { color: #a9b3ad; font-size: clamp(16px, 2.2vw, 19px); max-width: 46ch; margin: 0 0 30px; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .btn { background: #b6f5dc; color: #03140d; }
+  .hero .btn:hover { background: #d7fce9; }
+  .hero .btn.ghost { color: #f2f5f3; box-shadow: inset 0 0 0 1.5px #2c4a3c; }
+  .hero .btn.ghost:hover { background: #14201b; box-shadow: inset 0 0 0 1.5px #b6f5dc; }
+  .hero-cue {
+    margin-top: 56px; color: #a9b3ad; font-size: 13px; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  }
+  .hero-cue::after { content: "\2193"; font-size: 15px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <span class="hero-badge">Design &amp; Build</span>
+    <h1 class="hero-h">Extensions that feel original to the house</h1>
+    <p class="hero-sub">One team from survey to snagging. Fixed price, weekly photos, twelve-month workmanship warranty.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#">Book a survey</a>
+      <a class="btn ghost" href="#">See recent work</a>
+    </div>
+    <a class="hero-cue" href="#why">Scroll</a>
+  </section>
+
+  <section class="demo-foot" id="why" style="border:0; padding-top:0;">
+    Reload the page to replay the entrance ladder: badge &rarr; headline &rarr; subline &rarr; CTAs &rarr; cue. Pure CSS, no script required.
+  </section>
+</div>
+</body>
+</html>

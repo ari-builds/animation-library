@@ -1,0 +1,50 @@
+/* ============================================================
+   Pattern 04 — clip-image-reveal
+   Image unmasks with a clip-path wipe while the photo inside
+   settles from a slight zoom. Measured from meridian
+   (clip-path 1.3s), northlight (1.6s), quadra (.7s --ease2).
+
+   Markup:
+     <figure class="cimg" data-clip>
+       <img src="..." alt="...">
+     </figure>
+   ============================================================ */
+
+.cimg {
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius, 14px);
+}
+
+.cimg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hidden state only once JS is running. */
+.a-on .cimg[data-clip] {
+  clip-path: inset(14% 10% 14% 10% round 22px);
+  opacity: 0;
+  transition:
+    clip-path 1.3s var(--ease),
+    opacity .5s var(--ease);
+}
+
+.a-on .cimg[data-clip] img {
+  transform: scale(1.12);
+  transition: transform 1.9s var(--ease);
+}
+
+/* Shown: mask opens fully, photo settles to 1. */
+.a-on .cimg[data-clip].on {
+  clip-path: inset(0 0 0 0 round var(--radius, 14px));
+  opacity: 1;
+}
+.a-on .cimg[data-clip].on img { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-on .cimg[data-clip],
+  .a-on .cimg[data-clip] img { clip-path: none; opacity: 1; transform: none; transition: none; }
+}
