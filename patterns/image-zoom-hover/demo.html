@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25 — Image Zoom Hover | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .demo-stage { padding: 28px; }
+  @media (max-width: 560px) { .demo-stage { padding: 16px; } }
+  .note { font-size: 13px; color: var(--ink-2); margin: 16px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 25</span>
+    <h1>Image Zoom Hover</h1>
+    <p>Hover or focus a project card: the image eases from 1.04 to 1.12 over 1.4s while the caption's link hint rises 8px into view. On touch devices the hint is simply visible.</p>
+  </header>
+
+  <section class="demo-stage">
+    <div class="a-zoom-grid">
+      <a class="a-zoom-card" href="#exterior">
+        <img src="exterior.svg" alt="Rear glazed extension at dusk" width="800" height="560" loading="lazy">
+        <div class="a-zoom-caption">
+          <span class="a-zoom-tag">Extension</span>
+          <h3 class="a-zoom-title">Rear glazed extension, Hertfordshire</h3>
+          <span class="a-zoom-more">View project <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+      <a class="a-zoom-card" href="#kitchen">
+        <img src="kitchen.svg" alt="Light kitchen with island and oak stools" width="800" height="560" loading="lazy">
+        <div class="a-zoom-caption">
+          <span class="a-zoom-tag">Interior</span>
+          <h3 class="a-zoom-title">Open-plan kitchen and dining</h3>
+          <span class="a-zoom-more">View project <span aria-hidden="true">&rarr;</span></span>
+        </div>
+      </a>
+    </div>
+    <p class="note">No JS required. Hover is scoped to fine pointers; keyboard focus triggers the same state; reduced motion keeps the image still.</p>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Slow zoom, quiet caption</h2>
+    <p class="lead">The 1.4s zoom is deliberately slower than UI hover feedback (0.3s). It reads as a camera easing in rather than a button being pressed, and the image starts at 1.04 so there is never a visible edge gap if the crop shifts.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code>; markup is an <code>&lt;a class="a-zoom-card"&gt;</code> with an image and <code>.a-zoom-caption</code>. No JS needed.
+  </footer>
+</div>
+</body>
+</html>

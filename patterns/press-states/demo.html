@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>22 — Press States | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .press-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .press-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 26px; }
+  @media (max-width: 720px) { .press-grid { grid-template-columns: 1fr; } }
+  .hint { font-size: 13px; color: var(--ink-2); margin: 16px 0 0; }
+  .toast { font-size: 13px; color: var(--accent); font-weight: 600; min-height: 20px; margin-top: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 22</span>
+    <h1>Press States</h1>
+    <p>Hover lifts a control, press compresses it to 0.96 in 0.1s, and release lets it spring back over 0.3s. Buttons, icon controls and cards all share the same tactile vocabulary.</p>
+  </header>
+
+  <section class="demo-stage">
+    <h2 class="sec">Buttons</h2>
+    <p class="lead" style="margin-bottom:18px">Press and hold to feel the 0.1s compression, then release. The arrow nudges 4px on hover using transform only.</p>
+    <div class="press-row">
+      <button class="a-press" type="button" data-press-demo>Book a survey <span class="a-arrow" aria-hidden="true">&rarr;</span></button>
+      <button class="a-press ghost" type="button" data-press-demo>Secondary action</button>
+      <button class="a-press icon" type="button" aria-label="Call" data-press-demo>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+      </button>
+      <button class="a-press" type="button" disabled>Disabled</button>
+    </div>
+    <div class="toast" role="status" data-press-status></div>
+    <p class="hint">Also try keyboard: Tab to a button, hold Space, release. Focus rings are 2px accent with 3px offset.</p>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Pressable cards</h2>
+    <p class="lead" style="margin-bottom:0">Cards lift 4px on hover over 0.45s on the spring curve and settle to a 1.5% press on click. The active state switches to a 0.1s transition so it feels immediate.</p>
+    <div class="press-grid">
+      <button class="a-press-card" type="button" data-press-demo>
+        <h3>Site survey</h3>
+        <p>We measure, photograph and check access before quoting.</p>
+      </button>
+      <button class="a-press-card" type="button" data-press-demo>
+        <h3>Fixed quote</h3>
+        <p>Line-item scope and price within three working days.</p>
+      </button>
+      <button class="a-press-card" type="button" data-press-demo>
+        <h3>Build slot</h3>
+        <p>Confirm dates, deposit and schedule in one call.</p>
+      </button>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code>; apply <code>.a-press</code> to buttons/links or <code>.a-press-card</code> to card buttons. No JS needed for the states.
+  </footer>
+</div>
+<script>
+  (function () {
+    var status = document.querySelector('[data-press-status]');
+    document.querySelectorAll('[data-press-demo]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var label = (el.getAttribute('aria-label') || el.textContent || '').trim().split('\n')[0].slice(0, 30);
+        if (status) status.textContent = 'Pressed: ' + label;
+      });
+    });
+  })();
+</script>
+</body>
+</html>

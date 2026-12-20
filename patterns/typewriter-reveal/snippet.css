@@ -1,0 +1,64 @@
+/* ============================================================
+   Pattern 23 — typewriter-reveal
+   Characters arrive left to right like a typed line, then a
+   caret settles at the end. Rebuilt from winflowai's typed hero
+   (animation: type 1.1s steps(n, end) .4s both, clip-path)
+   as character opacity + translateY so the motion stays on
+   transform/opacity only.
+   Gate: hidden states exist only after JS adds .a-on; without JS
+   the original text is fully visible. IntersectionObserver adds
+   and removes .on so the line replays down and up.
+   ============================================================ */
+
+.a-tw {
+  display: inline;
+}
+.a-tw-inner {
+  display: inline;
+  white-space: pre-wrap;
+}
+.a-tw-ch {
+  display: inline-block;
+  white-space: pre;
+  opacity: 1;
+  transform: none;
+  will-change: opacity, transform;
+}
+
+.a-on .a-tw-ch {
+  opacity: 0;
+  transform: translateY(.5em);
+  transition:
+    opacity .3s var(--ease),
+    transform .42s var(--ease);
+  transition-delay: 0s;
+}
+.a-on .a-tw.on .a-tw-ch {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+
+.a-tw-caret {
+  display: inline-block;
+  width: 2px;
+  height: .86em;
+  margin-left: .06em;
+  vertical-align: -.06em;
+  background: currentColor;
+  opacity: 0;
+}
+.a-on .a-tw.on .a-tw-caret {
+  opacity: 1;
+  animation: a-tw-blink 1.1s steps(1, end) infinite;
+  animation-delay: 1.15s;
+}
+@keyframes a-tw-blink {
+  0%, 55% { opacity: 1; }
+  56%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-on .a-tw-ch { opacity: 1; transform: none; transition: none; }
+  .a-tw-caret { display: none; }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27 — Tilt Card | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .sp { height: 40vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .tilt-note { font-size: 13px; color: var(--ink-2); margin: 18px 0 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 27</span>
+    <h1>Tilt Card</h1>
+    <p>Move the pointer across a card: it tilts up to 14 degrees on each axis with a 24px inner depth and a soft glare that tracks the pointer. It settles back on the spring curve when the pointer leaves. Touch and reduced-motion users see flat cards.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <div class="a-tilt-scene">
+      <article class="a-tilt-card">
+        <span class="a-tilt-glare" aria-hidden="true"></span>
+        <div class="a-tilt-inner">
+          <span class="a-tilt-step">Step 01</span>
+          <h3>Listen and scope</h3>
+          <p>We start with your current site, the leads it misses and the one action a visitor should take.</p>
+          <a class="a-tilt-link" href="#step-1">See the process <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="a-tilt-card">
+        <span class="a-tilt-glare" aria-hidden="true"></span>
+        <div class="a-tilt-inner">
+          <span class="a-tilt-step">Step 02</span>
+          <h3>Design the path</h3>
+          <p>Page structure, proof and calls to action are laid out at 390px first, then widened.</p>
+          <a class="a-tilt-link" href="#step-2">See the process <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+      <article class="a-tilt-card">
+        <span class="a-tilt-glare" aria-hidden="true"></span>
+        <div class="a-tilt-inner">
+          <span class="a-tilt-step">Step 03</span>
+          <h3>Build and check</h3>
+          <p>Every interaction is tested on a real iPhone viewport and desktop Chromium before launch.</p>
+          <a class="a-tilt-link" href="#step-3">See the process <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+    <p class="tilt-note">Desktop pointer only. The tilt is capped at 14&deg; so text stays readable; the inner content lifts 24px on Z while the glare moves with the pointer via translate.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; use <code>.a-tilt-scene &gt; .a-tilt-card &gt; .a-tilt-inner</code> with a <code>.a-tilt-glare</code> span.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

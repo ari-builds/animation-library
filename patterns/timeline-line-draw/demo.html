@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 — Timeline Line Draw | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .sp { height: 58vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .tl-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px 30px; }
+  @media (max-width: 560px) { .tl-card { padding: 26px 18px; } }
+  .tl-head { margin-bottom: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 26</span>
+    <h1>Timeline Line Draw</h1>
+    <p>A four-step process timeline: the connector line draws down over 1.2s while numbered nodes pop in on the spring curve and the copy rises 20px. It replays when you scroll away and back.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <div class="tl-card">
+      <div class="tl-head">
+        <span class="chip">How it works</span>
+        <h2 class="sec" style="margin:0">From first call to finished build</h2>
+      </div>
+      <ol class="a-tl" data-timeline>
+        <li class="a-tl-item">
+          <span class="a-tl-node" style="--d:80ms">01</span>
+          <div class="a-tl-body" style="--d:80ms">
+            <h3>Short call</h3>
+            <p>Twenty minutes on what you want to change, your budget range and your timing. No drawings needed yet.</p>
+            <span class="a-tl-meta">Day 1</span>
+          </div>
+        </li>
+        <li class="a-tl-item">
+          <span class="a-tl-node" style="--d:330ms">02</span>
+          <div class="a-tl-body" style="--d:330ms">
+            <h3>Site visit and survey</h3>
+            <p>We measure, check access and photograph the space, then talk through options that fit the structure.</p>
+            <span class="a-tl-meta">Week 1</span>
+          </div>
+        </li>
+        <li class="a-tl-item">
+          <span class="a-tl-node" style="--d:580ms">03</span>
+          <div class="a-tl-body" style="--d:580ms">
+            <h3>Fixed-price proposal</h3>
+            <p>A line-item scope, a clear programme and one price. You can see exactly what is included before committing.</p>
+            <span class="a-tl-meta">Week 2</span>
+          </div>
+        </li>
+        <li class="a-tl-item">
+          <span class="a-tl-node" style="--d:830ms">04</span>
+          <div class="a-tl-body" style="--d:830ms">
+            <h3>Build and handover</h3>
+            <p>One team on site, weekly updates and a walkthrough with certificates and care notes at the end.</p>
+            <span class="a-tl-meta">On schedule</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <div class="sp">scroll up to replay &uarr;</div>
+
+  <section class="demo-stage">
+    <h2 class="sec">Line draw without stroke-dashoffset</h2>
+    <p class="lead">The reference sites draw SVG strokes with <code>stroke-dashoffset</code> (1.2s on the library easing). To keep every animation in the library on transform and opacity, the connector here is a 2px element scaled on the Y axis from a top origin over 1.2s. Nodes scale from 0.4 with the spring curve; copy fades and rises 20px. Each item's delay lines up with the line's travel.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: link <code>snippet.css</code> and load <code>snippet.js</code>; add <code>data-timeline</code> to the <code>.a-tl</code> ordered list; the connector fill is the list's <code>::after</code> pseudo-element.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

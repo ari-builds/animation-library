@@ -1,0 +1,94 @@
+/* ============================================================
+   Pattern 27 — tilt-card
+   3D pointer tilt on cards: rotateY/rotateX up to 14 degrees
+   plus translateZ(10px), measured from quadra's choice tiles
+   (x*14deg, -y*14deg, translateZ(10px) from pointer position).
+   A soft glare follows the pointer with translate + opacity.
+   Fine pointers only, reset on leave/blur; reduced motion and
+   touch never tilt (cards stay flat).
+   ============================================================ */
+
+.a-tilt-scene {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  perspective: 900px;
+}
+@media (max-width: 780px) { .a-tilt-scene { grid-template-columns: 1fr; } }
+
+.a-tilt-card {
+  --rx: 0deg;
+  --ry: 0deg;
+  --gx: 0;
+  --gy: 0;
+  position: relative;
+  border-radius: 18px;
+  padding: 26px;
+  min-height: 220px;
+  background: linear-gradient(155deg, #1b2b25, #2c4a3d 60%, #173a2d);
+  color: #f4f5f2;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform .45s var(--spring), box-shadow .45s var(--spring);
+  box-shadow: 0 14px 30px -22px rgba(10, 20, 16, .55);
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+}
+.a-tilt-card.is-tilting {
+  transition: transform .08s linear, box-shadow .45s var(--spring);
+  box-shadow: 0 26px 44px -24px rgba(10, 20, 16, .6);
+}
+.a-tilt-glare {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .32), rgba(255, 255, 255, 0) 58%);
+  transform: translate3d(calc(var(--gx) * 22%), calc(var(--gy) * 22%), 0);
+  opacity: 0;
+  transition: opacity .3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+.a-tilt-card.is-tilting .a-tilt-glare { opacity: 1; }
+
+.a-tilt-inner {
+  position: relative;
+  z-index: 1;
+  transform: translateZ(24px);
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  height: 100%;
+}
+.a-tilt-step {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #b6f5dc;
+}
+.a-tilt-card h3 { margin: 0; font-size: 21px; letter-spacing: -0.02em; line-height: 1.15; }
+.a-tilt-card p { margin: 0; color: rgba(244, 245, 242, .76); font-size: 14px; line-height: 1.6; }
+.a-tilt-link {
+  margin-top: auto;
+  align-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b6f5dc;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  padding-top: 12px;
+}
+.a-tilt-link:focus-visible { outline: 2px solid #b6f5dc; outline-offset: 4px; border-radius: 4px; }
+.a-tilt-link span { display: inline-block; transition: transform .3s var(--spring); }
+.a-tilt-card:hover .a-tilt-link span { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-tilt-card { transform: none; transition: none; }
+  .a-tilt-card.is-tilting { transform: none; transition: none; }
+  .a-tilt-glare { display: none; }
+  .a-tilt-link span { transition: none; }
+  .a-tilt-card:hover .a-tilt-link span { transform: none; }
+}

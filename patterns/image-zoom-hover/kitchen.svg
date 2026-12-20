@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Illustration of a light kitchen with an island, pendant lights and oak stools">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2eadc"/>
+      <stop offset="1" stop-color="#e2d6c2"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c59a67"/>
+      <stop offset="1" stop-color="#a5794a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="392" fill="url(#wall)"/>
+  <rect y="392" width="800" height="168" fill="url(#floor)"/>
+  <g stroke="#98703f" stroke-width="2" opacity=".45">
+    <path d="M0 466h800M0 520h800M120 392v74M430 392v74M660 392v74M270 466v54M560 466v54M740 466v54"/>
+  </g>
+  <!-- tall window -->
+  <rect x="486" y="52" width="232" height="276" rx="6" fill="#1f2421"/>
+  <rect x="502" y="68" width="200" height="244" fill="#cfe6ee"/>
+  <path d="M502 250c56-36 104-20 144-42 24-12 42-6 56 4v100H502z" fill="#7fae84"/>
+  <rect x="596" y="68" width="10" height="244" fill="#1f2421"/>
+  <rect x="502" y="188" width="200" height="8" fill="#1f2421"/>
+  <!-- upper cabinets -->
+  <rect x="52" y="64" width="404" height="118" rx="4" fill="#dfd2bd"/>
+  <g stroke="#cbbda5" stroke-width="3">
+    <path d="M152 64v118M253 64v118M354 64v118"/>
+  </g>
+  <!-- backsplash + counter -->
+  <rect x="52" y="182" width="404" height="90" fill="#f6f1e7"/>
+  <g stroke="#e6ddcd" stroke-width="2">
+    <path d="M52 226h404M120 182v90M188 182v90M256 182v90M324 182v90M392 182v90"/>
+  </g>
+  <rect x="52" y="272" width="430" height="18" fill="#3a3f3c"/>
+  <!-- lower cabinets -->
+  <rect x="58" y="290" width="418" height="128" fill="#5b6f62"/>
+  <g stroke="#4a5c50" stroke-width="3">
+    <path d="M162 290v128M267 290v128M372 290v128"/>
+  </g>
+  <g fill="#d9c9a8">
+    <rect x="148" y="318" width="4" height="24" rx="2"/><rect x="253" y="318" width="4" height="24" rx="2"/><rect x="358" y="318" width="4" height="24" rx="2"/>
+  </g>
+  <!-- sink + tap -->
+  <rect x="286" y="258" width="110" height="16" rx="4" fill="#9aa3a0"/>
+  <path d="M340 258v-40c0-14 20-14 20 0v10" stroke="#59615e" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- island -->
+  <rect x="196" y="356" width="420" height="28" rx="4" fill="#2f3431"/>
+  <rect x="214" y="384" width="384" height="108" fill="#6e8475"/>
+  <g stroke="#5d7164" stroke-width="3">
+    <path d="M342 384v108M470 384v108"/>
+  </g>
+  <!-- pendants -->
+  <g stroke="#2b2e2c" stroke-width="3">
+    <path d="M330 0v150M492 0v124"/>
+  </g>
+  <path d="M296 150h68l-16 42h-36zM462 124h60l-14 38h-32z" fill="#e4c07f"/>
+  <ellipse cx="330" cy="194" rx="12" ry="5" fill="#fff4cf" opacity=".85"/>
+  <ellipse cx="492" cy="164" rx="10" ry="4" fill="#fff4cf" opacity=".85"/>
+  <!-- stools -->
+  <g fill="#b98a55">
+    <rect x="268" y="418" width="54" height="10" rx="4"/>
+    <rect x="278" y="428" width="6" height="72"/><rect x="306" y="428" width="6" height="72"/>
+    <rect x="532" y="418" width="54" height="10" rx="4"/>
+    <rect x="542" y="428" width="6" height="72"/><rect x="570" y="428" width="6" height="72"/>
+  </g>
+  <!-- bowl + plant -->
+  <path d="M360 342c8 14 48 14 56 0z" fill="#d9c9a8"/>
+  <circle cx="378" cy="336" r="7" fill="#c97f58"/><circle cx="394" cy="334" r="7" fill="#d9a85c"/><circle cx="404" cy="338" r="7" fill="#c97f58"/>
+  <path d="M712 392h44l-7 46h-30z" fill="#c97f58"/>
+  <g fill="#4f7d5b" stroke="#4f7d5b" stroke-width="7" stroke-linecap="round">
+    <path d="M734 390c-2-44-18-70-40-86M734 390c6-50 22-78 46-92M734 386c-22-24-44-32-62-32M734 386c24-22 46-28 64-26" fill="none"/>
+  </g>
+</svg>

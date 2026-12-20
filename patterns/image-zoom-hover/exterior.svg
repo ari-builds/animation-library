@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560" role="img" aria-label="Illustration of a modern single-storey extension with glazed doors at dusk">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3d4f"/>
+      <stop offset=".55" stop-color="#b06d5a"/>
+      <stop offset="1" stop-color="#e7b487"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe2ad"/>
+      <stop offset="1" stop-color="#f0a45e"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a6b53"/>
+      <stop offset="1" stop-color="#314b3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="560" fill="url(#sky)"/>
+  <circle cx="640" cy="120" r="38" fill="#ffe9bf" opacity=".9"/>
+  <path d="M0 300c120-30 220-28 320 4 120 38 240 26 480-8v120H0z" fill="#3b4c44"/>
+  <rect y="386" width="800" height="174" fill="url(#lawn)"/>
+  <!-- house body -->
+  <rect x="96" y="220" width="330" height="190" fill="#2b2f2d"/>
+  <rect x="356" y="196" width="350" height="214" fill="#3a403d"/>
+  <path d="M356 196h350l-34-34H388z" fill="#222624"/>
+  <path d="M96 220l38-40h292l-4 40z" fill="#232725"/>
+  <!-- glazed doors -->
+  <rect x="392" y="232" width="270" height="178" fill="url(#glass)"/>
+  <g fill="#252927">
+    <rect x="447" y="232" width="10" height="178"/>
+    <rect x="502" y="232" width="10" height="178"/>
+    <rect x="557" y="232" width="10" height="178"/>
+    <rect x="612" y="232" width="10" height="178"/>
+    <rect x="392" y="316" width="270" height="8"/>
+  </g>
+  <!-- interior hints -->
+  <path d="M420 410v-62h44v62zM580 410v-46h36v46z" fill="#5b3a22" opacity=".55"/>
+  <circle cx="526" cy="352" r="12" fill="#fff3cf" opacity=".8"/>
+  <!-- cladding lines -->
+  <g stroke="#323735" stroke-width="3" opacity=".8">
+    <path d="M120 252h200M120 284h200M120 316h200M120 348h200M120 380h200"/>
+  </g>
+  <!-- warm window left -->
+  <rect x="150" y="264" width="130" height="78" fill="url(#glass)"/>
+  <rect x="211" y="264" width="8" height="78" fill="#252927"/>
+  <!-- path -->
+  <path d="M430 414h150l90 146H330z" fill="#cbbda8"/>
+  <path d="M470 446h74M440 486h134M402 526h214" stroke="#b3a48d" stroke-width="4" fill="none"/>
+  <!-- planting -->
+  <g fill="#2f4738">
+    <ellipse cx="108" cy="426" rx="86" ry="38"/>
+    <ellipse cx="752" cy="420" rx="74" ry="44"/>
+    <ellipse cx="182" cy="438" rx="58" ry="28" fill="#3c5c48"/>
+    <ellipse cx="686" cy="442" rx="46" ry="26" fill="#3c5c48"/>
+  </g>
+  <rect x="34" y="418" width="8" height="84" fill="#1c1e1d"/>
+  <circle cx="38" cy="412" r="14" fill="#ffe9bf"/>
+</svg>

@@ -1,0 +1,110 @@
+/* ============================================================
+   Pattern 25 — image-zoom-hover
+   Project cards whose image scales up slowly on hover or focus
+   while a caption rises into view. Rebuilt from meridian's
+   project image rules: base scale(1.04), open scale(1.12),
+   transition transform 1.4s var(--ease), filter .8s; caption
+   opacity/translate.
+   Touch devices always show the caption; reduced motion removes
+   the zoom and caption transitions.
+   ============================================================ */
+
+.a-zoom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media (max-width: 680px) { .a-zoom-grid { grid-template-columns: 1fr; } }
+
+.a-zoom-card {
+  position: relative;
+  display: block;
+  aspect-ratio: 10 / 7;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #d9d6cf;
+  text-decoration: none;
+  color: #fff;
+  isolation: isolate;
+}
+.a-zoom-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.a-zoom-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 1.4s var(--ease), filter .8s var(--ease);
+  will-change: transform;
+}
+.a-zoom-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12, 16, 14, 0) 42%, rgba(12, 16, 14, .72) 100%);
+  z-index: 1;
+  pointer-events: none;
+}
+.a-zoom-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 22px;
+  display: grid;
+  gap: 4px;
+}
+.a-zoom-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .78);
+}
+.a-zoom-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.a-zoom-more {
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, .86);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .4s var(--ease), transform .45s var(--ease);
+}
+.a-zoom-more span { display: inline-block; transition: transform .35s var(--spring); }
+
+@media (hover: hover) and (pointer: fine) {
+  .a-zoom-card:hover img,
+  .a-zoom-card:focus-visible img {
+    transform: scale(1.12);
+    filter: saturate(1.06) brightness(1.03);
+  }
+  .a-zoom-card:hover .a-zoom-more,
+  .a-zoom-card:focus-visible .a-zoom-more {
+    opacity: 1;
+    transform: none;
+  }
+  .a-zoom-card:hover .a-zoom-more span { transform: translateX(4px); }
+}
+
+/* Touch: show the link hint statically, no hidden affordance. */
+@media (hover: none), (pointer: coarse) {
+  .a-zoom-more { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-zoom-card img { transform: none; transition: none; }
+  .a-zoom-more, .a-zoom-more span { transition: none; }
+  .a-zoom-card:hover img, .a-zoom-card:focus-visible img { transform: none; }
+}

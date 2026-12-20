@@ -1,0 +1,112 @@
+/* ============================================================
+   Pattern 26 — timeline-line-draw
+   Process timeline whose connector draws downward as the section
+   enters view, with nodes popping in on the spring curve and copy
+   rising 20px.
+   Reference timing: siteoffice draws SVG lines with stroke-dashoffset
+   1.2s var(--ease); meridian .9s + .3s delay; quadra ddraw 1.8s.
+   This version draws the line with transform: scaleY only (no
+   stroke-dashoffset) to keep motion on transform/opacity.
+   Gate: hidden states only after JS adds .a-on. Observer removes
+   .on on exit so the timeline replays down and up.
+   ============================================================ */
+
+.a-tl {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 34px;
+}
+.a-tl::before,
+.a-tl::after {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  border-radius: 2px;
+}
+.a-tl::before { background: var(--line); }
+.a-tl::after {
+  background: var(--accent);
+  transform-origin: 50% 0;
+  transform: scaleY(1);
+}
+
+.a-tl-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.a-tl-node {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1.5px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 5px var(--card);
+}
+
+.a-tl-body { padding-top: 6px; }
+.a-tl-body h3 { margin: 0 0 6px; font-size: 18px; letter-spacing: -0.015em; }
+.a-tl-body p { margin: 0; color: var(--ink-2); font-size: 14.5px; max-width: 58ch; line-height: 1.6; }
+.a-tl-meta {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.a-on .a-tl::after {
+  transform: scaleY(0);
+  transition: transform 1.2s var(--ease);
+  will-change: transform;
+}
+.a-on .a-tl.on::after { transform: scaleY(1); }
+
+.a-on .a-tl-node {
+  opacity: 0;
+  transform: scale(.4);
+  transition: opacity .4s var(--ease), transform .5s var(--spring);
+  transition-delay: 0s;
+}
+.a-on .a-tl.on .a-tl-node {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: var(--d, 0ms);
+}
+
+.a-on .a-tl-body {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .5s var(--ease), transform .8s var(--ease);
+  transition-delay: 0s;
+}
+.a-on .a-tl.on .a-tl-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-on .a-tl::after { transform: scaleY(1); transition: none; }
+  .a-on .a-tl-node,
+  .a-on .a-tl-body { opacity: 1; transform: none; transition: none; }
+}

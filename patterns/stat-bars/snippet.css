@@ -1,0 +1,83 @@
+/* ============================================================
+   Pattern 24 — stat-bars
+   Rating distribution / progress bars that grow from the left
+   when the card enters view. Rebuilt from northlight's Google
+   review bars (.bars i b: width var(--w), transform-origin 0 50%,
+   scaleX(0) -> none, transition transform 1.4s var(--ease), delay
+   var(--d), toggled by .in).
+   Gate: hidden state only after JS adds .a-on; without JS bars
+   are full. Observer removes .on on exit for down + up replay.
+   ============================================================ */
+
+.a-stats {
+  display: grid;
+  gap: 10px;
+}
+.a-stat-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 38px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+.a-stat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.a-stat-label svg { width: 12px; height: 12px; display: block; }
+.a-stat-track {
+  display: block;
+  height: 7px;
+  border-radius: 7px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.a-stat-fill {
+  display: block;
+  height: 100%;
+  width: var(--w, 50%);
+  border-radius: 7px;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(1);
+}
+.a-stat-val {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.a-on .a-stat-fill {
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease);
+  transition-delay: var(--d, 0ms);
+  will-change: transform;
+}
+.a-on .a-stats.on .a-stat-fill {
+  transform: scaleX(1);
+}
+
+.a-stats-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+.a-stats-score {
+  font-size: 52px;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  line-height: .95;
+  font-variant-numeric: tabular-nums;
+}
+.a-stats-meta { font-size: 12.5px; color: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-on .a-stat-fill {
+    transform: scaleX(1);
+    transition: none;
+  }
+}

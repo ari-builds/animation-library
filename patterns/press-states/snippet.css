@@ -1,0 +1,116 @@
+/* ============================================================
+   Pattern 22 — press-states
+   Tactile buttons and cards: hover lifts, press compresses,
+   release springs back. Values measured from winflowai button
+   rules (:active scale .96/.97/.95, press keyframe 40% scale(.96),
+   transform .3s --spring, colour .18s) and the 0.1s press-out.
+   ============================================================ */
+
+.a-press {
+  --press-scale: .96;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform .3s var(--spring),
+    box-shadow .3s var(--spring),
+    background-color .18s ease,
+    color .18s ease;
+  will-change: transform;
+}
+.a-press:hover {
+  background: #0b3b2c;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px -12px rgba(15, 76, 58, .55);
+}
+.a-press:active {
+  background: #093224;
+  transform: scale(var(--press-scale));
+  box-shadow: none;
+  transition-duration: .1s, .1s, .18s, .18s;
+}
+.a-press:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.a-press[disabled] { opacity: .45; cursor: not-allowed; pointer-events: none; }
+
+.a-press.ghost {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.a-press.ghost:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--ink), 0 10px 22px -14px rgba(20, 26, 23, .35);
+}
+.a-press.ghost:active { background: #f4f5f2; }
+
+.a-press.icon {
+  width: 48px;
+  padding: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.a-press.icon:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--ink); }
+.a-press.icon svg { width: 20px; height: 20px; display: block; }
+
+/* Arrow nudge inside a button on hover: translate only */
+.a-press .a-arrow {
+  display: inline-block;
+  transition: transform .3s var(--spring);
+}
+.a-press:hover .a-arrow { transform: translateX(4px); }
+
+/* Pressable card */
+.a-press-card {
+  display: grid;
+  gap: 8px;
+  text-align: left;
+  width: 100%;
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 26, 23, .04);
+  transition:
+    transform .45s var(--spring),
+    box-shadow .45s var(--spring),
+    border-color .3s ease;
+}
+.a-press-card h3 { margin: 0; font-size: 17px; letter-spacing: -0.01em; }
+.a-press-card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.a-press-card:hover {
+  transform: translateY(-4px);
+  border-color: #c8d0c9;
+  box-shadow: 0 18px 34px -24px rgba(20, 26, 23, .38);
+}
+.a-press-card:active {
+  transform: translateY(-1px) scale(.985);
+  box-shadow: 0 6px 14px -10px rgba(20, 26, 23, .3);
+  transition-duration: .1s, .1s, .3s;
+}
+.a-press-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .a-press, .a-press-card, .a-press .a-arrow { transition: none; }
+  .a-press:hover, .a-press:active,
+  .a-press-card:hover, .a-press-card:active { transform: none; }
+  .a-press:hover .a-arrow { transform: none; }
+}
