@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 — Split-Word Reveal | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .sp { height: 55vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .h-xl { font-size: clamp(34px, 7vw, 64px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 14px; font-weight: 700; }
+  .h-lg { font-size: clamp(26px, 4.6vw, 40px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 700; }
+  .stage-dark { background: var(--ink); color: #f2f5f3; border: 0; }
+  .stage-dark p { color: #a9b3ad; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 02</span>
+    <h1>Split-Word Headline Reveal</h1>
+    <p>Words rise out of their own masks, 55ms apart. Scroll down and back up — the split replays both ways.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <h2 class="h-xl" data-split>Rooms that rise with the roofline</h2>
+    <p class="lead" data-split style="--d:400ms">Each word is masked and staggered independently.</p>
+  </section>
+
+  <section class="demo-stage stage-dark">
+    <h2 class="h-lg" data-split>Built for the way you actually live</h2>
+    <p class="lead" data-split style="--d:350ms">Descenders survive the mask — the .06em pad trick from the reference build.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: tag the heading with <code>data-split</code> and include <code>snippet.css</code> + <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

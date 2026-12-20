@@ -1,0 +1,39 @@
+/* ============================================================
+   Pattern 02 — split-word-reveal
+   Headline words slide up out of their own clip masks, one after
+   another. Technique + timing measured from northlight/meridian/
+   quadra shipped CSS (values in README table).
+
+   Markup after JS runs:
+     <h1 class="sw"> <span class="w"><span style="--i:0">Word</span></span> ... </h1>
+   The outer .w is the mask; the inner span slides within it.
+   ============================================================ */
+
+.sw .w {
+  display: inline-block;
+  overflow: hidden;          /* the mask each word rises out of */
+  vertical-align: bottom;
+  /* .06em of padding keeps descenders (g, y, p) from being clipped
+     while the mask stays tight — trick measured on northlight */
+  padding-bottom: .06em;
+  margin-bottom: -.06em;
+}
+
+.sw .w > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Hidden state only once JS is running (.a-on gate). */
+.a-on .sw .w > span {
+  transform: translateY(108%);
+  transition: transform 1s var(--ease);
+  transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+}
+
+.a-on .sw.on .w > span { transform: none; }
+
+/* Reduced motion: words visible, no motion. */
+@media (prefers-reduced-motion: reduce) {
+  .a-on .sw .w > span { transform: none; transition: none; will-change: auto; }
+}

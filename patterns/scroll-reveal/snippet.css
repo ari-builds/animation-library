@@ -1,0 +1,41 @@
+/* ============================================================
+   Pattern 01 — scroll-reveal
+   Fade-and-rise reveal on elements tagged [data-reveal].
+   Measured from: northlight (.fade system), meridian (.fade),
+   winflowai (reveal transitions). Values in the table below.
+
+   Standards: transform/opacity only · replays both directions ·
+   no scroll-jacking · reduced-motion safe · never blanks content
+   (initial hidden state only applies once JS adds .a-on).
+   ============================================================ */
+
+/* 1. Gate: hidden initial state exists ONLY when JS is running. */
+.a-on [data-reveal] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity .6s var(--ease),
+    transform .9s var(--ease);
+  /* per-element stagger: set --i (0,1,2…) on siblings; base .25s
+     matches northlight's calc(var(--i)*55ms + .25s) */
+  transition-delay: calc(var(--i, 0) * 55ms + var(--d, 0ms));
+  will-change: opacity, transform;
+}
+
+/* 2. Shown state: class toggled by IntersectionObserver, added when
+   entering and removed when leaving, so it replays going down AND up. */
+.a-on [data-reveal].on {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 55ms);
+}
+
+/* 3. Reduced motion: everything visible instantly, no transition. */
+@media (prefers-reduced-motion: reduce) {
+  .a-on [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}

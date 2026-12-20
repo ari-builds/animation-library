@@ -1,0 +1,30 @@
+/* ============================================================
+   Pattern 03 — stagger-grid
+   Children of a [data-stagger] container reveal in a cascade.
+   JS assigns each child an index (--i) and a per-item delay, so
+   markup stays clean. Cascade caps at --sg-max steps (default 7)
+   so a 24-item grid never waits two seconds to finish.
+
+   Measured from: 32/48 teardown sites use the --i cascade;
+   step + base delay from northlight (55ms / +250ms).
+   ============================================================ */
+
+.a-on [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity .6s var(--ease),
+    transform .8s var(--ease);
+  transition-delay: var(--sgd, 0ms);
+  will-change: opacity, transform;
+}
+
+.a-on [data-stagger].on > * {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--sgd, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-on [data-stagger] > * { opacity: 1; transform: none; transition: none; will-change: auto; }
+}

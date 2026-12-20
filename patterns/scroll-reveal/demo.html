@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 — Scroll Reveal | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  /* demo-only layout */
+  .sp { height: 60vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; }
+  .card p { margin: 0; color: var(--ink-2); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 01</span>
+    <h1>Scroll Reveal</h1>
+    <p>Scroll down. Each block fades and rises 26px when it enters view, and replays every time it re-enters — going down <em>and</em> back up.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <span class="chip" data-reveal>Section label</span>
+    <h2 class="sec" data-reveal style="--i:1">Content arrives as you reach it</h2>
+    <p class="lead" data-reveal style="--i:2">The observer fires while the block is still 6% below the fold, so the motion starts before the element finishes landing. Scroll back up and down again to watch it replay.</p>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec" data-reveal>Cards cascade with --i</h2>
+    <p class="lead" data-reveal style="--i:1">Each card is 55ms later than the one before it, starting 250ms after the heading.</p>
+    <div class="cards">
+      <div class="card" data-reveal style="--i:2"><h3>Measured</h3><p>Threshold 0.14, rootMargin -6% — from the reference sites' shipped observers.</p></div>
+      <div class="card" data-reveal style="--i:3"><h3>Replayable</h3><p>Leaving view removes the class, so re-entry replays the motion.</p></div>
+      <div class="card" data-reveal style="--i:4"><h3>Safe</h3><p>Without JavaScript everything is visible; reduced motion skips the effect.</p></div>
+    </div>
+  </section>
+
+  <div class="sp">scroll &darr; more</div>
+
+  <section class="demo-stage">
+    <h2 class="sec" data-reveal>Long pages, same rule</h2>
+    <p class="lead" data-reveal style="--i:1">Every tagged element on the page is observed once. Nothing is unobserved, so replays are unlimited.</p>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: <code>&lt;script src="snippet.js"&gt;&lt;/script&gt;</code> then tag blocks with <code>data-reveal</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>

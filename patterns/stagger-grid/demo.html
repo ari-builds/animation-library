@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 — Stagger Grid | Animation Library</title>
+<link rel="stylesheet" href="../../shared/base.css">
+<link rel="stylesheet" href="snippet.css">
+<style>
+  .sp { height: 50vh; display: grid; place-items: center; color: var(--ink-2); font-size: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid3.service { display: grid; }
+  @media (max-width: 760px) { .grid3 { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) { .grid3 { grid-template-columns: 1fr; } }
+  .svc { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .svc .n { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: .1em; }
+  .svc h3 { margin: 8px 0 6px; font-size: 17px; }
+  .svc p { margin: 0; font-size: 14px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="demo-head">
+    <a class="demo-back" href="../../index.html">&larr; All patterns</a>
+    <span class="chip">Pattern 03</span>
+    <h1>Stagger Grid</h1>
+    <p>Cards cascade at 55ms intervals, first card 250ms after the container enters. No manual indices in the markup.</p>
+  </header>
+
+  <div class="sp">scroll &darr;</div>
+
+  <section class="demo-stage">
+    <h2 class="sec">What we build</h2>
+    <p class="lead">Six cards, default timing.</p>
+    <div class="grid3" data-stagger>
+      <div class="svc"><span class="n">01</span><h3>Rear extensions</h3><p>Open-plan ground-floor space that reads twice its depth.</p></div>
+      <div class="svc"><span class="n">02</span><h3>Loft conversions</h3><p>Dormer and mansard builds with full structural design.</p></div>
+      <div class="svc"><span class="n">03</span><h3>Full renovations</h3><p>Strip-back and rebuild, managed end to end.</p></div>
+      <div class="svc"><span class="n">04</span><h3>Basements</h3><p>Tanked, light-welled lower ground floors.</p></div>
+      <div class="svc"><span class="n">05</span><h3>Kitchens</h3><p>Fitted joinery and stone worktops to millimetre tolerances.</p></div>
+      <div class="svc"><span class="n">06</span><h3>Landscaping</h3><p>Paving, planting and lighting that finish the build.</p></div>
+    </div>
+  </section>
+
+  <section class="demo-stage">
+    <h2 class="sec">Long grid, capped cascade</h2>
+    <p class="lead">Nine cards with <code>data-max="5"</code>: the last rows share the tail delay instead of waiting.</p>
+    <div class="grid3" data-stagger data-max="5" data-base="200">
+      <div class="svc"><span class="n">A</span><h3>Survey</h3><p>Measured survey and feasibility in week one.</p></div>
+      <div class="svc"><span class="n">B</span><h3>Design</h3><p>Drawings, structural calcs, planning.</p></div>
+      <div class="svc"><span class="n">C</span><h3>Quote</h3><p>Line-item fixed price, no allowances.</p></div>
+      <div class="svc"><span class="n">D</span><h3>Build</h3><p>Dedicated site manager, weekly photos.</p></div>
+      <div class="svc"><span class="n">E</span><h3>First fix</h3><p>Structure, wiring, plumbing.</p></div>
+      <div class="svc"><span class="n">F</span><h3>Second fix</h3><p>Joinery, fittings, finishes.</p></div>
+      <div class="svc"><span class="n">G</span><h3>Snag</h3><p>Joint walkthrough, punch list closed.</p></div>
+      <div class="svc"><span class="n">H</span><h3>Handover</h3><p>Certificates, warranties, keys.</p></div>
+      <div class="svc"><span class="n">I</span><h3>Aftercare</h3><p>Twelve-month workmanship warranty.</p></div>
+    </div>
+  </section>
+
+  <footer class="demo-foot">
+    Drop-in: add <code>data-stagger</code> to the grid container, include <code>snippet.css</code> + <code>snippet.js</code>.
+  </footer>
+</div>
+<script src="snippet.js"></script>
+</body>
+</html>
